@@ -99,7 +99,8 @@ let opts = {
   'noDependencies': true, // Boolean | Whether or not to exclude resources with dependencies listed.
   'excludedResourceIds': "excludedResourceIds_example", // String | A comma-separated list of resource IDs to exclude. No filter will be applied if empty.
   'excludedCreatorIds': "excludedCreatorIds_example", // String | A comma-separated list of creator IDs to exclude. No filter will be applied if empty.
-  'minReferrerRate': 56 // Number | A minimum referral rate (percent) to filter on. Defaults to 0%.
+  'minReferrerRate': 56, // Number | A minimum referral rate (percent) to filter on. Defaults to 0%.
+  'strictMug': true // Boolean | Whether to enforce strict MUG compliance title/summary keyword exclusions.
 };
 apiInstance.getResourcesDiscoverResources(opts, (error, data, response) => {
   if (error) {
@@ -125,6 +126,7 @@ Name | Type | Description  | Notes
  **excludedResourceIds** | **String**| A comma-separated list of resource IDs to exclude. No filter will be applied if empty. | [optional] 
  **excludedCreatorIds** | **String**| A comma-separated list of creator IDs to exclude. No filter will be applied if empty. | [optional] 
  **minReferrerRate** | **Number**| A minimum referral rate (percent) to filter on. Defaults to 0%. | [optional] 
+ **strictMug** | **Boolean**| Whether to enforce strict MUG compliance title/summary keyword exclusions. | [optional] 
 
 ### Return type
 

@@ -106,6 +106,7 @@ export default class ResourcesDiscoverApi {
      * @param {String} [excludedResourceIds] A comma-separated list of resource IDs to exclude. No filter will be applied if empty.
      * @param {String} [excludedCreatorIds] A comma-separated list of creator IDs to exclude. No filter will be applied if empty.
      * @param {Number} [minReferrerRate] A minimum referral rate (percent) to filter on. Defaults to 0%.
+     * @param {Boolean} [strictMug] Whether to enforce strict MUG compliance title/summary keyword exclusions.
      * @param {module:api/ResourcesDiscoverApi~getResourcesDiscoverResourcesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetResourcesDiscoverResources200Response}
      */
@@ -125,7 +126,8 @@ export default class ResourcesDiscoverApi {
         'no_dependencies': opts['noDependencies'],
         'excluded_resource_ids': opts['excludedResourceIds'],
         'excluded_creator_ids': opts['excludedCreatorIds'],
-        'min_referrer_rate': opts['minReferrerRate']
+        'min_referrer_rate': opts['minReferrerRate'],
+        'strict_mug': opts['strictMug']
       };
       let headerParams = {
       };
