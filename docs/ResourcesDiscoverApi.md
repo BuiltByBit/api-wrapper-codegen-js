@@ -36,7 +36,8 @@ token.apiKey = 'YOUR API KEY';
 let apiInstance = new BuiltByBitApi.ResourcesDiscoverApi();
 let opts = {
   'categoryId': "categoryId_example", // String | A category ID to filter on.
-  '_with': "_with_example" // String | A comma-separated list of submodels to include.
+  '_with': "_with_example", // String | A comma-separated list of submodels to include.
+  'excludedCategoryIds': "excludedCategoryIds_example" // String | A comma-separated list of category IDs to exclude. No filter will be applied if empty.
 };
 apiInstance.getResourcesDiscoverCategories(opts, (error, data, response) => {
   if (error) {
@@ -54,6 +55,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **categoryId** | **String**| A category ID to filter on. | [optional] 
  **_with** | **String**| A comma-separated list of submodels to include. | [optional] 
+ **excludedCategoryIds** | **String**| A comma-separated list of category IDs to exclude. No filter will be applied if empty. | [optional] 
 
 ### Return type
 
@@ -100,7 +102,8 @@ let opts = {
   'excludedResourceIds': "excludedResourceIds_example", // String | A comma-separated list of resource IDs to exclude. No filter will be applied if empty.
   'excludedCreatorIds': "excludedCreatorIds_example", // String | A comma-separated list of creator IDs to exclude. No filter will be applied if empty.
   'minReferrerRate': 56, // Number | A minimum referral rate (percent) to filter on. Defaults to 0%.
-  'strictMug': true // Boolean | Whether to enforce strict MUG compliance title/summary keyword exclusions.
+  'strictMug': true, // Boolean | Whether to enforce strict MUG compliance title/summary keyword exclusions.
+  'excludedCategoryIds': "excludedCategoryIds_example" // String | A comma-separated list of category IDs to exclude. No filter will be applied if empty.
 };
 apiInstance.getResourcesDiscoverResources(opts, (error, data, response) => {
   if (error) {
@@ -127,6 +130,7 @@ Name | Type | Description  | Notes
  **excludedCreatorIds** | **String**| A comma-separated list of creator IDs to exclude. No filter will be applied if empty. | [optional] 
  **minReferrerRate** | **Number**| A minimum referral rate (percent) to filter on. Defaults to 0%. | [optional] 
  **strictMug** | **Boolean**| Whether to enforce strict MUG compliance title/summary keyword exclusions. | [optional] 
+ **excludedCategoryIds** | **String**| A comma-separated list of category IDs to exclude. No filter will be applied if empty. | [optional] 
 
 ### Return type
 

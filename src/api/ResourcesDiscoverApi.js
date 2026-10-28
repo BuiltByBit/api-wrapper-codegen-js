@@ -55,6 +55,7 @@ export default class ResourcesDiscoverApi {
      * @param {Object} opts Optional parameters
      * @param {String} [categoryId] A category ID to filter on.
      * @param {module:model/String} [_with] A comma-separated list of submodels to include.
+     * @param {String} [excludedCategoryIds] A comma-separated list of category IDs to exclude. No filter will be applied if empty.
      * @param {module:api/ResourcesDiscoverApi~getResourcesDiscoverCategoriesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetResourcesDiscoverCategories200Response}
      */
@@ -66,7 +67,8 @@ export default class ResourcesDiscoverApi {
       };
       let queryParams = {
         'category_id': opts['categoryId'],
-        'with': opts['_with']
+        'with': opts['_with'],
+        'excluded_category_ids': opts['excludedCategoryIds']
       };
       let headerParams = {
       };
@@ -107,6 +109,7 @@ export default class ResourcesDiscoverApi {
      * @param {String} [excludedCreatorIds] A comma-separated list of creator IDs to exclude. No filter will be applied if empty.
      * @param {Number} [minReferrerRate] A minimum referral rate (percent) to filter on. Defaults to 0%.
      * @param {Boolean} [strictMug] Whether to enforce strict MUG compliance title/summary keyword exclusions.
+     * @param {String} [excludedCategoryIds] A comma-separated list of category IDs to exclude. No filter will be applied if empty.
      * @param {module:api/ResourcesDiscoverApi~getResourcesDiscoverResourcesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetResourcesDiscoverResources200Response}
      */
@@ -127,7 +130,8 @@ export default class ResourcesDiscoverApi {
         'excluded_resource_ids': opts['excludedResourceIds'],
         'excluded_creator_ids': opts['excludedCreatorIds'],
         'min_referrer_rate': opts['minReferrerRate'],
-        'strict_mug': opts['strictMug']
+        'strict_mug': opts['strictMug'],
+        'excluded_category_ids': opts['excludedCategoryIds']
       };
       let headerParams = {
       };
