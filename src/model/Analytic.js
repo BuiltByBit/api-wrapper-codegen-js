@@ -12,6 +12,7 @@
  */
 
 import ApiClient from '../ApiClient';
+import AnalyticColumns1 from './AnalyticColumns1';
 import AnalyticFiltersValue from './AnalyticFiltersValue';
 
 /**
@@ -60,11 +61,20 @@ class Analytic {
             if (data.hasOwnProperty('single')) {
                 obj['single'] = ApiClient.convertToType(data['single'], 'Boolean');
             }
+            if (data.hasOwnProperty('table')) {
+                obj['table'] = ApiClient.convertToType(data['table'], 'Boolean');
+            }
+            if (data.hasOwnProperty('pie')) {
+                obj['pie'] = ApiClient.convertToType(data['pie'], 'Boolean');
+            }
+            if (data.hasOwnProperty('funnel')) {
+                obj['funnel'] = ApiClient.convertToType(data['funnel'], 'Boolean');
+            }
+            if (data.hasOwnProperty('columns')) {
+                obj['columns'] = ApiClient.convertToType(data['columns'], {'String': AnalyticColumns1});
+            }
             if (data.hasOwnProperty('filters')) {
                 obj['filters'] = ApiClient.convertToType(data['filters'], {'String': AnalyticFiltersValue});
-            }
-            if (data.hasOwnProperty('periods')) {
-                obj['periods'] = ApiClient.convertToType(data['periods'], ['String']);
             }
         }
         return obj;
@@ -83,10 +93,6 @@ class Analytic {
         // ensure the json data is a string
         if (data['desc'] && !(typeof data['desc'] === 'string' || data['desc'] instanceof String)) {
             throw new Error("Expected the field `desc` to be a primitive type in the JSON string but got " + data['desc']);
-        }
-        // ensure the json data is an array
-        if (!Array.isArray(data['periods'])) {
-            throw new Error("Expected the field `periods` to be an array in the JSON data but got " + data['periods']);
         }
 
         return true;
@@ -120,14 +126,33 @@ Analytic.prototype['graph'] = undefined;
 Analytic.prototype['single'] = undefined;
 
 /**
+ * Whether or not this analytic can be requested via the /v2/analytics/table endpoint.
+ * @member {Boolean} table
+ */
+Analytic.prototype['table'] = undefined;
+
+/**
+ * Whether or not this analytic can be requested via the /v2/analytics/pie endpoint.
+ * @member {Boolean} pie
+ */
+Analytic.prototype['pie'] = undefined;
+
+/**
+ * Whether or not this analytic can be requested via the /v2/analytics/funnel endpoint.
+ * @member {Boolean} funnel
+ */
+Analytic.prototype['funnel'] = undefined;
+
+/**
+ * The columns of a table analytic, keyed by column ID. Empty for analytics which don't support tables.
+ * @member {Object.<String, module:model/AnalyticColumns1>} columns
+ */
+Analytic.prototype['columns'] = undefined;
+
+/**
  * @member {Object.<String, module:model/AnalyticFiltersValue>} filters
  */
 Analytic.prototype['filters'] = undefined;
-
-/**
- * @member {Array.<String>} periods
- */
-Analytic.prototype['periods'] = undefined;
 
 
 

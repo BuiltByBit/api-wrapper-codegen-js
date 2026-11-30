@@ -130,16 +130,18 @@ All URIs are relative to *https://api.builtbybit.com*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *BuiltByBitApi.AnalyticsApi* | [**getV2Analytics**](docs/AnalyticsApi.md#getV2Analytics) | **GET** /v2/analytics | Fetch a list of analytics definitions
+*BuiltByBitApi.AnalyticsApi* | [**getV2AnalyticsFunnel**](docs/AnalyticsApi.md#getV2AnalyticsFunnel) | **GET** /v2/analytics/funnel | Fetch an analytics funnel
 *BuiltByBitApi.AnalyticsApi* | [**getV2AnalyticsGraph**](docs/AnalyticsApi.md#getV2AnalyticsGraph) | **GET** /v2/analytics/graph | Fetch analytics graph data
+*BuiltByBitApi.AnalyticsApi* | [**getV2AnalyticsPie**](docs/AnalyticsApi.md#getV2AnalyticsPie) | **GET** /v2/analytics/pie | Fetch an analytics pie chart
 *BuiltByBitApi.AnalyticsApi* | [**getV2AnalyticsSingle**](docs/AnalyticsApi.md#getV2AnalyticsSingle) | **GET** /v2/analytics/single | Fetch a single analytics value
-*BuiltByBitApi.DefaultApi* | [**getV2MembersSelf**](docs/DefaultApi.md#getV2MembersSelf) | **GET** /v2/members/self | Fetch self member information
+*BuiltByBitApi.AnalyticsApi* | [**getV2AnalyticsTable**](docs/AnalyticsApi.md#getV2AnalyticsTable) | **GET** /v2/analytics/table | Fetch an analytics table
 *BuiltByBitApi.DeploymentsApi* | [**postV2DeploymentsUpgrade**](docs/DeploymentsApi.md#postV2DeploymentsUpgrade) | **POST** /v2/deployments/upgrade | Upgrade a short-lived token
 *BuiltByBitApi.EventsApi* | [**getV2Events**](docs/EventsApi.md#getV2Events) | **GET** /v2/events | Fetch a list of pending events
 *BuiltByBitApi.EventsApi* | [**postV2EventsComplete**](docs/EventsApi.md#postV2EventsComplete) | **POST** /v2/events/complete | Mark events as complete
 *BuiltByBitApi.HealthApi* | [**getV2Health**](docs/HealthApi.md#getV2Health) | **GET** /v2/health | Retrieve a health status
+*BuiltByBitApi.MembersApi* | [**getV2MembersSelf**](docs/MembersApi.md#getV2MembersSelf) | **GET** /v2/members/self | Fetch self member information
 *BuiltByBitApi.Oauth2Api* | [**getOauth2Token**](docs/Oauth2Api.md#getOauth2Token) | **POST** /oauth2/token | Request an access token using an existing grant
 *BuiltByBitApi.Oauth2Api* | [**getOauth2TokenRevoke**](docs/Oauth2Api.md#getOauth2TokenRevoke) | **POST** /oauth2/token/revoke | Revoke an existing access or refresh token
-*BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorAddons**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorAddons) | **GET** /v2/resources/creator/addons | Fetch a list of your resources&#39; addons
 *BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorLicenses**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorLicenses) | **GET** /v2/resources/creator/licenses | Fetch a list of your resources&#39; licenses
 *BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorPurchases**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorPurchases) | **GET** /v2/resources/creator/purchases | Fetch a list of your resources&#39; purchases
 *BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorResources**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorResources) | **GET** /v2/resources/creator/resources | Fetch a list of your resources
@@ -147,9 +149,11 @@ Class | Method | HTTP request | Description
 *BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorStores**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorStores) | **GET** /v2/resources/creator/stores | Fetch a list of your stores
 *BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorUpdates**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorUpdates) | **GET** /v2/resources/creator/updates | Fetch a list of your resource&#39;s updates
 *BuiltByBitApi.ResourcesCreatorApi* | [**getV2ResourcesCreatorVersions**](docs/ResourcesCreatorApi.md#getV2ResourcesCreatorVersions) | **GET** /v2/resources/creator/versions | Fetch a list of your resources&#39; versions
-*BuiltByBitApi.ResourcesCreatorApi* | [**postV2ResourcesCreatorAddonsUpdate**](docs/ResourcesCreatorApi.md#postV2ResourcesCreatorAddonsUpdate) | **POST** /v2/resources/creator/addons/update | Post an addon update
 *BuiltByBitApi.ResourcesCreatorApi* | [**postV2ResourcesCreatorApiAssetsUpdate**](docs/ResourcesCreatorApi.md#postV2ResourcesCreatorApiAssetsUpdate) | **POST** /v2/resources/creator/api-assets/update | Post an API asset update
 *BuiltByBitApi.ResourcesCreatorApi* | [**postV2ResourcesCreatorUpdate**](docs/ResourcesCreatorApi.md#postV2ResourcesCreatorUpdate) | **POST** /v2/resources/creator/update | Post a resource update
+*BuiltByBitApi.ResourcesCreatorAddonsApi* | [**getV2ResourcesCreatorAddons**](docs/ResourcesCreatorAddonsApi.md#getV2ResourcesCreatorAddons) | **GET** /v2/resources/creator/addons | Fetch a list of your resources&#39; addons
+*BuiltByBitApi.ResourcesCreatorAddonsApi* | [**getV2ResourcesCreatorAddonsLicenses**](docs/ResourcesCreatorAddonsApi.md#getV2ResourcesCreatorAddonsLicenses) | **GET** /v2/resources/creator/addons/licenses | Fetch a list of your addons&#39; licenses
+*BuiltByBitApi.ResourcesCreatorAddonsApi* | [**postV2ResourcesCreatorAddonsUpdate**](docs/ResourcesCreatorAddonsApi.md#postV2ResourcesCreatorAddonsUpdate) | **POST** /v2/resources/creator/addons/update | Post an addon update
 *BuiltByBitApi.ResourcesCreatorBatchApi* | [**getV2ResourcesCreatorBatch**](docs/ResourcesCreatorBatchApi.md#getV2ResourcesCreatorBatch) | **GET** /v2/resources/creator/batch | Fetch a list of your batches edits
 *BuiltByBitApi.ResourcesCreatorBatchApi* | [**postV2ResourcesCreatorBatch**](docs/ResourcesCreatorBatchApi.md#postV2ResourcesCreatorBatch) | **POST** /v2/resources/creator/batch | Submit a new batch edit
 *BuiltByBitApi.ResourcesCreatorBundlesApi* | [**getV2ResourcesCreatorBundles**](docs/ResourcesCreatorBundlesApi.md#getV2ResourcesCreatorBundles) | **GET** /v2/resources/creator/bundles | Fetch a list of your bundles
@@ -180,11 +184,14 @@ Class | Method | HTTP request | Description
 ## Documentation for Models
 
  - [BuiltByBitApi.Addon](docs/Addon.md)
+ - [BuiltByBitApi.AddonLicense](docs/AddonLicense.md)
  - [BuiltByBitApi.Analytic](docs/Analytic.md)
+ - [BuiltByBitApi.AnalyticColumns1](docs/AnalyticColumns1.md)
  - [BuiltByBitApi.AnalyticFiltersValue](docs/AnalyticFiltersValue.md)
  - [BuiltByBitApi.AnalyticGraphData](docs/AnalyticGraphData.md)
  - [BuiltByBitApi.AnalyticGraphDataPeriod](docs/AnalyticGraphDataPeriod.md)
  - [BuiltByBitApi.AnalyticGraphDataPoint](docs/AnalyticGraphDataPoint.md)
+ - [BuiltByBitApi.AnalyticPeriod](docs/AnalyticPeriod.md)
  - [BuiltByBitApi.Batch](docs/Batch.md)
  - [BuiltByBitApi.Bundle](docs/Bundle.md)
  - [BuiltByBitApi.BundleEntry](docs/BundleEntry.md)
@@ -212,10 +219,18 @@ Class | Method | HTTP request | Description
  - [BuiltByBitApi.GetResourcesDiscoverResources4XXResponseError](docs/GetResourcesDiscoverResources4XXResponseError.md)
  - [BuiltByBitApi.GetV2Analytics200Response](docs/GetV2Analytics200Response.md)
  - [BuiltByBitApi.GetV2Analytics200ResponseData](docs/GetV2Analytics200ResponseData.md)
+ - [BuiltByBitApi.GetV2AnalyticsFunnel200Response](docs/GetV2AnalyticsFunnel200Response.md)
+ - [BuiltByBitApi.GetV2AnalyticsFunnel200ResponseData](docs/GetV2AnalyticsFunnel200ResponseData.md)
+ - [BuiltByBitApi.GetV2AnalyticsFunnel200ResponseDataStepsInner](docs/GetV2AnalyticsFunnel200ResponseDataStepsInner.md)
  - [BuiltByBitApi.GetV2AnalyticsGraph200Response](docs/GetV2AnalyticsGraph200Response.md)
+ - [BuiltByBitApi.GetV2AnalyticsPie200Response](docs/GetV2AnalyticsPie200Response.md)
+ - [BuiltByBitApi.GetV2AnalyticsPie200ResponseData](docs/GetV2AnalyticsPie200ResponseData.md)
+ - [BuiltByBitApi.GetV2AnalyticsPie200ResponseDataSlicesInner](docs/GetV2AnalyticsPie200ResponseDataSlicesInner.md)
  - [BuiltByBitApi.GetV2AnalyticsSingle200Response](docs/GetV2AnalyticsSingle200Response.md)
  - [BuiltByBitApi.GetV2AnalyticsSingle200ResponseData](docs/GetV2AnalyticsSingle200ResponseData.md)
  - [BuiltByBitApi.GetV2AnalyticsSingle200ResponseDataPeriod](docs/GetV2AnalyticsSingle200ResponseDataPeriod.md)
+ - [BuiltByBitApi.GetV2AnalyticsTable200Response](docs/GetV2AnalyticsTable200Response.md)
+ - [BuiltByBitApi.GetV2AnalyticsTable200ResponseData](docs/GetV2AnalyticsTable200ResponseData.md)
  - [BuiltByBitApi.GetV2Events200Response](docs/GetV2Events200Response.md)
  - [BuiltByBitApi.GetV2Events200ResponseData](docs/GetV2Events200ResponseData.md)
  - [BuiltByBitApi.GetV2Health200Response](docs/GetV2Health200Response.md)
@@ -223,6 +238,8 @@ Class | Method | HTTP request | Description
  - [BuiltByBitApi.GetV2MembersSelf200ResponseData](docs/GetV2MembersSelf200ResponseData.md)
  - [BuiltByBitApi.GetV2ResourcesCreatorAddons200Response](docs/GetV2ResourcesCreatorAddons200Response.md)
  - [BuiltByBitApi.GetV2ResourcesCreatorAddons200ResponseData](docs/GetV2ResourcesCreatorAddons200ResponseData.md)
+ - [BuiltByBitApi.GetV2ResourcesCreatorAddonsLicenses200Response](docs/GetV2ResourcesCreatorAddonsLicenses200Response.md)
+ - [BuiltByBitApi.GetV2ResourcesCreatorAddonsLicenses200ResponseData](docs/GetV2ResourcesCreatorAddonsLicenses200ResponseData.md)
  - [BuiltByBitApi.GetV2ResourcesCreatorBatch200Response](docs/GetV2ResourcesCreatorBatch200Response.md)
  - [BuiltByBitApi.GetV2ResourcesCreatorBatch200ResponseData](docs/GetV2ResourcesCreatorBatch200ResponseData.md)
  - [BuiltByBitApi.GetV2ResourcesCreatorBundles200Response](docs/GetV2ResourcesCreatorBundles200Response.md)
@@ -280,8 +297,12 @@ Class | Method | HTTP request | Description
  - [BuiltByBitApi.PostV2DeploymentsUpgradeRequest](docs/PostV2DeploymentsUpgradeRequest.md)
  - [BuiltByBitApi.PostV2EventsComplete200Response](docs/PostV2EventsComplete200Response.md)
  - [BuiltByBitApi.PostV2EventsCompleteRequest](docs/PostV2EventsCompleteRequest.md)
+ - [BuiltByBitApi.PostV2ResourcesCreatorAddonsUpdate200Response](docs/PostV2ResourcesCreatorAddonsUpdate200Response.md)
+ - [BuiltByBitApi.PostV2ResourcesCreatorAddonsUpdate200ResponseData](docs/PostV2ResourcesCreatorAddonsUpdate200ResponseData.md)
  - [BuiltByBitApi.PostV2ResourcesCreatorAddonsUpdateRequest](docs/PostV2ResourcesCreatorAddonsUpdateRequest.md)
  - [BuiltByBitApi.PostV2ResourcesCreatorAddonsUpdateRequestFile](docs/PostV2ResourcesCreatorAddonsUpdateRequestFile.md)
+ - [BuiltByBitApi.PostV2ResourcesCreatorApiAssetsUpdate200Response](docs/PostV2ResourcesCreatorApiAssetsUpdate200Response.md)
+ - [BuiltByBitApi.PostV2ResourcesCreatorApiAssetsUpdate200ResponseData](docs/PostV2ResourcesCreatorApiAssetsUpdate200ResponseData.md)
  - [BuiltByBitApi.PostV2ResourcesCreatorApiAssetsUpdateRequest](docs/PostV2ResourcesCreatorApiAssetsUpdateRequest.md)
  - [BuiltByBitApi.PostV2ResourcesCreatorApiAssetsUpdateRequestFile](docs/PostV2ResourcesCreatorApiAssetsUpdateRequestFile.md)
  - [BuiltByBitApi.PostV2ResourcesCreatorBatch200Response](docs/PostV2ResourcesCreatorBatch200Response.md)
@@ -309,6 +330,7 @@ Class | Method | HTTP request | Description
  - [BuiltByBitApi.Price](docs/Price.md)
  - [BuiltByBitApi.Purchase](docs/Purchase.md)
  - [BuiltByBitApi.Resource](docs/Resource.md)
+ - [BuiltByBitApi.ResourceFilterValuesValue](docs/ResourceFilterValuesValue.md)
  - [BuiltByBitApi.Review](docs/Review.md)
  - [BuiltByBitApi.RichText](docs/RichText.md)
  - [BuiltByBitApi.SaleEvent](docs/SaleEvent.md)
@@ -322,6 +344,10 @@ Class | Method | HTTP request | Description
 
 
 Authentication schemes defined for the API:
+### basic
+
+- **Type**: HTTP basic authentication
+
 ### token
 
 

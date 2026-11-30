@@ -23,7 +23,7 @@ import Resource from './Resource';
 class Addon {
     /**
      * Constructs a new <code>Addon</code>.
-     * Supported &#39;with&#39; hints: - Resource: the resource this addon belongs to
+     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this addon belongs to (returned under the &#x60;resource&#x60; key)
      * @alias module:model/Addon
      */
     constructor() { 
@@ -80,8 +80,8 @@ class Addon {
             if (data.hasOwnProperty('FinalPrice')) {
                 obj['FinalPrice'] = Price.constructFromObject(data['FinalPrice']);
             }
-            if (data.hasOwnProperty('Resource')) {
-                obj['Resource'] = Resource.constructFromObject(data['Resource']);
+            if (data.hasOwnProperty('resource')) {
+                obj['resource'] = Resource.constructFromObject(data['resource']);
             }
         }
         return obj;
@@ -117,9 +117,9 @@ class Addon {
         if (data['FinalPrice']) { // data not null
           Price.validateJSON(data['FinalPrice']);
         }
-        // validate the optional field `Resource`
-        if (data['Resource']) { // data not null
-          Resource.validateJSON(data['Resource']);
+        // validate the optional field `resource`
+        if (data['resource']) { // data not null
+          Resource.validateJSON(data['resource']);
         }
 
         return true;
@@ -181,9 +181,9 @@ Addon.prototype['ListPrice'] = undefined;
 Addon.prototype['FinalPrice'] = undefined;
 
 /**
- * @member {module:model/Resource} Resource
+ * @member {module:model/Resource} resource
  */
-Addon.prototype['Resource'] = undefined;
+Addon.prototype['resource'] = undefined;
 
 
 

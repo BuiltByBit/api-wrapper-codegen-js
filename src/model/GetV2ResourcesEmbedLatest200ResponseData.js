@@ -48,11 +48,11 @@ class GetV2ResourcesEmbedLatest200ResponseData {
         if (data) {
             obj = obj || new GetV2ResourcesEmbedLatest200ResponseData();
 
-            if (data.hasOwnProperty('current')) {
-                obj['current'] = Version.constructFromObject(data['current']);
+            if (data.hasOwnProperty('Current')) {
+                obj['Current'] = Version.constructFromObject(data['Current']);
             }
-            if (data.hasOwnProperty('latest')) {
-                obj['latest'] = Version.constructFromObject(data['latest']);
+            if (data.hasOwnProperty('Latest')) {
+                obj['Latest'] = Version.constructFromObject(data['Latest']);
             }
             if (data.hasOwnProperty('has_usage_rights')) {
                 obj['has_usage_rights'] = ApiClient.convertToType(data['has_usage_rights'], 'Boolean');
@@ -67,13 +67,13 @@ class GetV2ResourcesEmbedLatest200ResponseData {
      * @return {boolean} to indicate whether the JSON data is valid with respect to <code>GetV2ResourcesEmbedLatest200ResponseData</code>.
      */
     static validateJSON(data) {
-        // validate the optional field `current`
-        if (data['current']) { // data not null
-          Version.validateJSON(data['current']);
+        // validate the optional field `Current`
+        if (data['Current']) { // data not null
+          Version.validateJSON(data['Current']);
         }
-        // validate the optional field `latest`
-        if (data['latest']) { // data not null
-          Version.validateJSON(data['latest']);
+        // validate the optional field `Latest`
+        if (data['Latest']) { // data not null
+          Version.validateJSON(data['Latest']);
         }
 
         return true;
@@ -85,14 +85,14 @@ class GetV2ResourcesEmbedLatest200ResponseData {
 
 
 /**
- * @member {module:model/Version} current
+ * @member {module:model/Version} Current
  */
-GetV2ResourcesEmbedLatest200ResponseData.prototype['current'] = undefined;
+GetV2ResourcesEmbedLatest200ResponseData.prototype['Current'] = undefined;
 
 /**
- * @member {module:model/Version} latest
+ * @member {module:model/Version} Latest
  */
-GetV2ResourcesEmbedLatest200ResponseData.prototype['latest'] = undefined;
+GetV2ResourcesEmbedLatest200ResponseData.prototype['Latest'] = undefined;
 
 /**
  * @member {Boolean} has_usage_rights

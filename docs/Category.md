@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **categoryUrl** | **String** |  | 
 **description** | **String** |  | [optional] 
 **faIcon** | **String** |  | [optional] 
-**platformImageUrl** | **String** |  | [optional] 
+**platformImgUrl** | **String** |  | [optional] 
 **title** | **String** |  | 
 **children** | [**[Category]**](Category.md) |  | [optional] 
 

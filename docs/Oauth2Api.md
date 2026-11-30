@@ -22,11 +22,10 @@ Supported grant types: &#x60;authorization_code&#x60;, and &#x60;refresh_token&#
 ```javascript
 import BuiltByBitApi from 'built_by_bit_api';
 let defaultClient = BuiltByBitApi.ApiClient.instance;
-// Configure API key authorization: token
-let token = defaultClient.authentications['token'];
-token.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//token.apiKeyPrefix = 'Token';
+// Configure HTTP basic authorization: basic
+let basic = defaultClient.authentications['basic'];
+basic.username = 'YOUR USERNAME';
+basic.password = 'YOUR PASSWORD';
 
 let apiInstance = new BuiltByBitApi.Oauth2Api();
 let grantType = "grantType_example"; // String | 
@@ -58,7 +57,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[token](../README.md#token)
+[basic](../README.md#basic)
 
 ### HTTP request headers
 
@@ -79,11 +78,10 @@ Must authenticate via HTTP Basic Authentication, using your OAuth2 client creden
 ```javascript
 import BuiltByBitApi from 'built_by_bit_api';
 let defaultClient = BuiltByBitApi.ApiClient.instance;
-// Configure API key authorization: token
-let token = defaultClient.authentications['token'];
-token.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//token.apiKeyPrefix = 'Token';
+// Configure HTTP basic authorization: basic
+let basic = defaultClient.authentications['basic'];
+basic.username = 'YOUR USERNAME';
+basic.password = 'YOUR PASSWORD';
 
 let apiInstance = new BuiltByBitApi.Oauth2Api();
 let authorization = "authorization_example"; // String | OAuth2 client credentials in the Basic authorization format.
@@ -115,7 +113,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[token](../README.md#token)
+[basic](../README.md#basic)
 
 ### HTTP request headers
 

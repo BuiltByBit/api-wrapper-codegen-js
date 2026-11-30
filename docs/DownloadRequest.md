@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **contentId** | **Number** |  | [optional] 
 **userId** | **Number** |  | [optional] 
 **token** | **String** |  | [optional] 
-**expires** | **Number** |  | [optional] 
+**expiresAt** | **Number** |  | [optional] 
 
 

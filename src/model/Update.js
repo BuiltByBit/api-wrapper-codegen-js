@@ -23,7 +23,7 @@ import RichText from './RichText';
 class Update {
     /**
      * Constructs a new <code>Update</code>.
-     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this update relates to - &#39;Description&#39;: the rendered description of the update
+     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this update relates to (returned under the &#x60;resource&#x60; key) - &#39;Description&#39;: the rendered description of the update
      * @alias module:model/Update
      */
     constructor() { 
@@ -65,8 +65,8 @@ class Update {
             if (data.hasOwnProperty('Description')) {
                 obj['Description'] = RichText.constructFromObject(data['Description']);
             }
-            if (data.hasOwnProperty('Resource')) {
-                obj['Resource'] = Resource.constructFromObject(data['Resource']);
+            if (data.hasOwnProperty('resource')) {
+                obj['resource'] = Resource.constructFromObject(data['resource']);
             }
         }
         return obj;
@@ -86,9 +86,9 @@ class Update {
         if (data['Description']) { // data not null
           RichText.validateJSON(data['Description']);
         }
-        // validate the optional field `Resource`
-        if (data['Resource']) { // data not null
-          Resource.validateJSON(data['Resource']);
+        // validate the optional field `resource`
+        if (data['resource']) { // data not null
+          Resource.validateJSON(data['resource']);
         }
 
         return true;
@@ -125,9 +125,9 @@ Update.prototype['title'] = undefined;
 Update.prototype['Description'] = undefined;
 
 /**
- * @member {module:model/Resource} Resource
+ * @member {module:model/Resource} resource
  */
-Update.prototype['Resource'] = undefined;
+Update.prototype['resource'] = undefined;
 
 
 

@@ -13,9 +13,13 @@
 
 
 import ApiClient from "../ApiClient";
+import GetResourcesDiscoverResources4XXResponse from '../model/GetResourcesDiscoverResources4XXResponse';
 import GetV2Analytics200Response from '../model/GetV2Analytics200Response';
+import GetV2AnalyticsFunnel200Response from '../model/GetV2AnalyticsFunnel200Response';
 import GetV2AnalyticsGraph200Response from '../model/GetV2AnalyticsGraph200Response';
+import GetV2AnalyticsPie200Response from '../model/GetV2AnalyticsPie200Response';
 import GetV2AnalyticsSingle200Response from '../model/GetV2AnalyticsSingle200Response';
+import GetV2AnalyticsTable200Response from '../model/GetV2AnalyticsTable200Response';
 
 /**
 * Analytics service.
@@ -73,6 +77,59 @@ export default class AnalyticsApi {
     }
 
     /**
+     * Callback function to receive the result of the getV2AnalyticsFunnel operation.
+     * @callback module:api/AnalyticsApi~getV2AnalyticsFunnelCallback
+     * @param {String} error Error message, if any.
+     * @param {module:model/GetV2AnalyticsFunnel200Response} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Fetch an analytics funnel
+     * Only analytics with `funnel` = true are supported.
+     * @param {String} analytic The ID of the analytic to fetch.
+     * @param {Object} opts Optional parameters
+     * @param {String} [period] The time period to fetch data over.
+     * @param {Array} [filters] A set of filters which may be used for the analytic.
+     * @param {String} [startDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
+     * @param {String} [endDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
+     * @param {module:api/AnalyticsApi~getV2AnalyticsFunnelCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:model/GetV2AnalyticsFunnel200Response}
+     */
+    getV2AnalyticsFunnel(analytic, opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'analytic' is set
+      if (analytic === undefined || analytic === null) {
+        throw new Error("Missing the required parameter 'analytic' when calling getV2AnalyticsFunnel");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'analytic': analytic,
+        'period': opts['period'],
+        'filters': opts['filters'],
+        'start_date': opts['startDate'],
+        'end_date': opts['endDate']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['token'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = GetV2AnalyticsFunnel200Response;
+      return this.apiClient.callApi(
+        '/v2/analytics/funnel', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
      * Callback function to receive the result of the getV2AnalyticsGraph operation.
      * @callback module:api/AnalyticsApi~getV2AnalyticsGraphCallback
      * @param {String} error Error message, if any.
@@ -85,6 +142,7 @@ export default class AnalyticsApi {
      * @param {Object} opts Optional parameters
      * @param {Array} [analytics] A list of analytic IDs to fetch data for.
      * @param {String} [period] The time period to fetch data over.
+     * @param {module:model/String} [grouping = 'daily')] How data points are grouped over the period.
      * @param {Array} [filters] A set of filters which may be used for the analytics.
      * @param {String} [startDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
      * @param {String} [endDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
@@ -100,6 +158,7 @@ export default class AnalyticsApi {
       let queryParams = {
         'analytics': opts['analytics'],
         'period': opts['period'],
+        'grouping': opts['grouping'],
         'filters': opts['filters'],
         'start_date': opts['startDate'],
         'end_date': opts['endDate']
@@ -115,6 +174,59 @@ export default class AnalyticsApi {
       let returnType = GetV2AnalyticsGraph200Response;
       return this.apiClient.callApi(
         '/v2/analytics/graph', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getV2AnalyticsPie operation.
+     * @callback module:api/AnalyticsApi~getV2AnalyticsPieCallback
+     * @param {String} error Error message, if any.
+     * @param {module:model/GetV2AnalyticsPie200Response} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Fetch an analytics pie chart
+     * Only analytics with `pie` = true are supported.
+     * @param {String} analytic The ID of the analytic to fetch.
+     * @param {Object} opts Optional parameters
+     * @param {String} [period] The time period to fetch data over.
+     * @param {Array} [filters] A set of filters which may be used for the analytic.
+     * @param {String} [startDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
+     * @param {String} [endDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
+     * @param {module:api/AnalyticsApi~getV2AnalyticsPieCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:model/GetV2AnalyticsPie200Response}
+     */
+    getV2AnalyticsPie(analytic, opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'analytic' is set
+      if (analytic === undefined || analytic === null) {
+        throw new Error("Missing the required parameter 'analytic' when calling getV2AnalyticsPie");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'analytic': analytic,
+        'period': opts['period'],
+        'filters': opts['filters'],
+        'start_date': opts['startDate'],
+        'end_date': opts['endDate']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['token'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = GetV2AnalyticsPie200Response;
+      return this.apiClient.callApi(
+        '/v2/analytics/pie', 'GET',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );
@@ -163,6 +275,63 @@ export default class AnalyticsApi {
       let returnType = GetV2AnalyticsSingle200Response;
       return this.apiClient.callApi(
         '/v2/analytics/single', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null, callback
+      );
+    }
+
+    /**
+     * Callback function to receive the result of the getV2AnalyticsTable operation.
+     * @callback module:api/AnalyticsApi~getV2AnalyticsTableCallback
+     * @param {String} error Error message, if any.
+     * @param {module:model/GetV2AnalyticsTable200Response} data The data returned by the service call.
+     * @param {String} response The complete HTTP response.
+     */
+
+    /**
+     * Fetch an analytics table
+     * Only analytics with `table` = true are supported.
+     * @param {String} analytic The ID of the analytic to fetch.
+     * @param {Object} opts Optional parameters
+     * @param {String} [period] The time period to fetch data over.
+     * @param {Array} [filters] A set of filters which may be used for the analytic.
+     * @param {String} [startDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
+     * @param {String} [endDate] Only respected when 'period' = 'custom_range', in the format 'YYYY-MM-DD'.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {module:api/AnalyticsApi~getV2AnalyticsTableCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:model/GetV2AnalyticsTable200Response}
+     */
+    getV2AnalyticsTable(analytic, opts, callback) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'analytic' is set
+      if (analytic === undefined || analytic === null) {
+        throw new Error("Missing the required parameter 'analytic' when calling getV2AnalyticsTable");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'analytic': analytic,
+        'period': opts['period'],
+        'filters': opts['filters'],
+        'start_date': opts['startDate'],
+        'end_date': opts['endDate'],
+        'page': opts['page'],
+        'per_page': opts['perPage']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['token'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = GetV2AnalyticsTable200Response;
+      return this.apiClient.callApi(
+        '/v2/analytics/table', 'GET',
         pathParams, queryParams, headerParams, formParams, postBody,
         authNames, contentTypes, accepts, returnType, null, callback
       );

@@ -25,7 +25,7 @@ import Resource from './Resource';
 class Purchase {
     /**
      * Constructs a new <code>Purchase</code>.
-     * Supported &#39;with&#39; hints: - &#39;Buyer&#39;: the buyer of the purchase - &#39;Seller&#39;: the seller of the purchase - &#39;Resource&#39;: the resource purchased, if content_type &#x3D; &#39;resource&#39; - &#39;Addon&#39;: the addon purchased, if content_type &#x3D; &#39;addon&#39;
+     * Supported &#39;with&#39; hints: - &#39;Buyer&#39;: the buyer of the purchase - &#39;Seller&#39;: the seller of the purchase - &#39;Resource&#39;: the resource purchased, if content_type &#x3D; &#39;resource&#39; (returned under the &#x60;resource&#x60; key) - &#39;Addon&#39;: the addon purchased, if content_type &#x3D; &#39;addon&#39; (returned under the &#x60;addon&#x60; key)
      * @alias module:model/Purchase
      */
     constructor() { 
@@ -100,11 +100,11 @@ class Purchase {
             if (data.hasOwnProperty('AdFeeCredit')) {
                 obj['AdFeeCredit'] = Price.constructFromObject(data['AdFeeCredit']);
             }
-            if (data.hasOwnProperty('Resource')) {
-                obj['Resource'] = Resource.constructFromObject(data['Resource']);
+            if (data.hasOwnProperty('resource')) {
+                obj['resource'] = Resource.constructFromObject(data['resource']);
             }
-            if (data.hasOwnProperty('Addon')) {
-                obj['Addon'] = Addon.constructFromObject(data['Addon']);
+            if (data.hasOwnProperty('addon')) {
+                obj['addon'] = Addon.constructFromObject(data['addon']);
             }
             if (data.hasOwnProperty('Buyer')) {
                 obj['Buyer'] = Member.constructFromObject(data['Buyer']);
@@ -154,13 +154,13 @@ class Purchase {
         if (data['AdFeeCredit']) { // data not null
           Price.validateJSON(data['AdFeeCredit']);
         }
-        // validate the optional field `Resource`
-        if (data['Resource']) { // data not null
-          Resource.validateJSON(data['Resource']);
+        // validate the optional field `resource`
+        if (data['resource']) { // data not null
+          Resource.validateJSON(data['resource']);
         }
-        // validate the optional field `Addon`
-        if (data['Addon']) { // data not null
-          Addon.validateJSON(data['Addon']);
+        // validate the optional field `addon`
+        if (data['addon']) { // data not null
+          Addon.validateJSON(data['addon']);
         }
         // validate the optional field `Buyer`
         if (data['Buyer']) { // data not null
@@ -260,14 +260,14 @@ Purchase.prototype['AdFeePayment'] = undefined;
 Purchase.prototype['AdFeeCredit'] = undefined;
 
 /**
- * @member {module:model/Resource} Resource
+ * @member {module:model/Resource} resource
  */
-Purchase.prototype['Resource'] = undefined;
+Purchase.prototype['resource'] = undefined;
 
 /**
- * @member {module:model/Addon} Addon
+ * @member {module:model/Addon} addon
  */
-Purchase.prototype['Addon'] = undefined;
+Purchase.prototype['addon'] = undefined;
 
 /**
  * @member {module:model/Member} Buyer

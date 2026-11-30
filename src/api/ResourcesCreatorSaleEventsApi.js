@@ -47,6 +47,9 @@ export default class ResourcesCreatorSaleEventsApi {
      * Fetch a list of your sale events
      * @param {Object} opts Optional parameters
      * @param {Array} [saleEventIds] A comma-separated list of sale event IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorSaleEventsApi~getV2ResourcesCreatorSaleEventsCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorSaleEvents200Response}
      */
@@ -57,7 +60,10 @@ export default class ResourcesCreatorSaleEventsApi {
       let pathParams = {
       };
       let queryParams = {
-        'sale_event_ids': opts['saleEventIds']
+        'sale_event_ids': opts['saleEventIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -87,6 +93,9 @@ export default class ResourcesCreatorSaleEventsApi {
      * Fetch a list of your sale event entries
      * @param {Object} opts Optional parameters
      * @param {Array} [saleEventIds] A comma-separated list of sale event IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorSaleEventsApi~getV2ResourcesCreatorSaleEventsEntriesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorSaleEventsEntries200Response}
      */
@@ -97,7 +106,10 @@ export default class ResourcesCreatorSaleEventsApi {
       let pathParams = {
       };
       let queryParams = {
-        'sale_event_ids': opts['saleEventIds']
+        'sale_event_ids': opts['saleEventIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };

@@ -16,6 +16,7 @@ import Addon from './Addon';
 import Category from './Category';
 import Member from './Member';
 import Price from './Price';
+import ResourceFilterValuesValue from './ResourceFilterValuesValue';
 import Review from './Review';
 import RichText from './RichText';
 import SaleEventEntry from './SaleEventEntry';
@@ -29,7 +30,7 @@ import Version from './Version';
 class Resource {
     /**
      * Constructs a new <code>Resource</code>.
-     * Supported &#39;with&#39; hints: - &#39;Creator&#39;: the resource creator/owner - &#39;Category&#39;: the resource category  - &#39;Description&#39;: the resource description (rendered HTML and BBCode) - &#39;Dependencies&#39;: the resource dependencies section (rendered HTML and BBCode) - &#39;LatestReviews&#39;: list of the 10 latest reviews - &#39;FilterValues&#39;: filter values set by the creator
+     * Supported &#39;with&#39; hints: - &#39;Creator&#39;: the resource creator/owner - &#39;Category&#39;: the resource category  - &#39;Description&#39;: the resource description (rendered HTML and BBCode) - &#39;Dependencies&#39;: the resource dependencies section (rendered HTML and BBCode) - &#39;LatestReviews&#39;: list of the 10 latest reviews, returned under the &#x60;Reviews&#x60; key - &#39;FilterValues&#39;: filter values set by the creator - &#39;SaleEventEntry&#39;: the resource&#39;s current sale event entry, if any, returned under the &#x60;SaleEntry&#x60; key - &#39;LatestVersion&#39;: the resource&#39;s current version - &#39;Addons&#39;: the resource&#39;s addons, grouped by addon type
      * @alias module:model/Resource
      */
     constructor() { 
@@ -77,17 +78,20 @@ class Resource {
             if (data.hasOwnProperty('creator_id')) {
                 obj['creator_id'] = ApiClient.convertToType(data['creator_id'], 'Number');
             }
+            if (data.hasOwnProperty('category_id')) {
+                obj['category_id'] = ApiClient.convertToType(data['category_id'], 'Number');
+            }
             if (data.hasOwnProperty('published_at')) {
                 obj['published_at'] = ApiClient.convertToType(data['published_at'], 'Number');
             }
             if (data.hasOwnProperty('last_updated_at')) {
                 obj['last_updated_at'] = ApiClient.convertToType(data['last_updated_at'], 'Number');
             }
-            if (data.hasOwnProperty('purchases')) {
-                obj['purchases'] = ApiClient.convertToType(data['purchases'], 'Number');
+            if (data.hasOwnProperty('purchase_count')) {
+                obj['purchase_count'] = ApiClient.convertToType(data['purchase_count'], 'Number');
             }
-            if (data.hasOwnProperty('downloads')) {
-                obj['downloads'] = ApiClient.convertToType(data['downloads'], 'Number');
+            if (data.hasOwnProperty('download_count')) {
+                obj['download_count'] = ApiClient.convertToType(data['download_count'], 'Number');
             }
             if (data.hasOwnProperty('cover_image_url')) {
                 obj['cover_image_url'] = ApiClient.convertToType(data['cover_image_url'], 'String');
@@ -107,8 +111,8 @@ class Resource {
             if (data.hasOwnProperty('FinalPrice')) {
                 obj['FinalPrice'] = Price.constructFromObject(data['FinalPrice']);
             }
-            if (data.hasOwnProperty('SaleEventEntry')) {
-                obj['SaleEventEntry'] = SaleEventEntry.constructFromObject(data['SaleEventEntry']);
+            if (data.hasOwnProperty('SaleEntry')) {
+                obj['SaleEntry'] = SaleEventEntry.constructFromObject(data['SaleEntry']);
             }
             if (data.hasOwnProperty('Creator')) {
                 obj['Creator'] = Member.constructFromObject(data['Creator']);
@@ -116,11 +120,8 @@ class Resource {
             if (data.hasOwnProperty('LatestVersion')) {
                 obj['LatestVersion'] = Version.constructFromObject(data['LatestVersion']);
             }
-            if (data.hasOwnProperty('LatestUpdate')) {
-                obj['LatestUpdate'] = Version.constructFromObject(data['LatestUpdate']);
-            }
-            if (data.hasOwnProperty('LatestReviews')) {
-                obj['LatestReviews'] = ApiClient.convertToType(data['LatestReviews'], [Review]);
+            if (data.hasOwnProperty('Reviews')) {
+                obj['Reviews'] = ApiClient.convertToType(data['Reviews'], [Review]);
             }
             if (data.hasOwnProperty('Description')) {
                 obj['Description'] = RichText.constructFromObject(data['Description']);
@@ -133,6 +134,9 @@ class Resource {
             }
             if (data.hasOwnProperty('Dependencies')) {
                 obj['Dependencies'] = RichText.constructFromObject(data['Dependencies']);
+            }
+            if (data.hasOwnProperty('FilterValues')) {
+                obj['FilterValues'] = ApiClient.convertToType(data['FilterValues'], {'String': ResourceFilterValuesValue});
             }
         }
         return obj;
@@ -176,9 +180,9 @@ class Resource {
         if (data['FinalPrice']) { // data not null
           Price.validateJSON(data['FinalPrice']);
         }
-        // validate the optional field `SaleEventEntry`
-        if (data['SaleEventEntry']) { // data not null
-          SaleEventEntry.validateJSON(data['SaleEventEntry']);
+        // validate the optional field `SaleEntry`
+        if (data['SaleEntry']) { // data not null
+          SaleEventEntry.validateJSON(data['SaleEntry']);
         }
         // validate the optional field `Creator`
         if (data['Creator']) { // data not null
@@ -188,17 +192,13 @@ class Resource {
         if (data['LatestVersion']) { // data not null
           Version.validateJSON(data['LatestVersion']);
         }
-        // validate the optional field `LatestUpdate`
-        if (data['LatestUpdate']) { // data not null
-          Version.validateJSON(data['LatestUpdate']);
-        }
-        if (data['LatestReviews']) { // data not null
+        if (data['Reviews']) { // data not null
             // ensure the json data is an array
-            if (!Array.isArray(data['LatestReviews'])) {
-                throw new Error("Expected the field `LatestReviews` to be an array in the JSON data but got " + data['LatestReviews']);
+            if (!Array.isArray(data['Reviews'])) {
+                throw new Error("Expected the field `Reviews` to be an array in the JSON data but got " + data['Reviews']);
             }
-            // validate the optional field `LatestReviews` (array)
-            for (const item of data['LatestReviews']) {
+            // validate the optional field `Reviews` (array)
+            for (const item of data['Reviews']) {
                 Review.validateJSON(item);
             };
         }
@@ -259,6 +259,11 @@ Resource.prototype['referrer_rate'] = undefined;
 Resource.prototype['creator_id'] = undefined;
 
 /**
+ * @member {Number} category_id
+ */
+Resource.prototype['category_id'] = undefined;
+
+/**
  * @member {Number} published_at
  */
 Resource.prototype['published_at'] = undefined;
@@ -269,14 +274,14 @@ Resource.prototype['published_at'] = undefined;
 Resource.prototype['last_updated_at'] = undefined;
 
 /**
- * @member {Number} purchases
+ * @member {Number} purchase_count
  */
-Resource.prototype['purchases'] = undefined;
+Resource.prototype['purchase_count'] = undefined;
 
 /**
- * @member {Number} downloads
+ * @member {Number} download_count
  */
-Resource.prototype['downloads'] = undefined;
+Resource.prototype['download_count'] = undefined;
 
 /**
  * @member {String} cover_image_url
@@ -309,9 +314,9 @@ Resource.prototype['ListPrice'] = undefined;
 Resource.prototype['FinalPrice'] = undefined;
 
 /**
- * @member {module:model/SaleEventEntry} SaleEventEntry
+ * @member {module:model/SaleEventEntry} SaleEntry
  */
-Resource.prototype['SaleEventEntry'] = undefined;
+Resource.prototype['SaleEntry'] = undefined;
 
 /**
  * @member {module:model/Member} Creator
@@ -324,14 +329,9 @@ Resource.prototype['Creator'] = undefined;
 Resource.prototype['LatestVersion'] = undefined;
 
 /**
- * @member {module:model/Version} LatestUpdate
+ * @member {Array.<module:model/Review>} Reviews
  */
-Resource.prototype['LatestUpdate'] = undefined;
-
-/**
- * @member {Array.<module:model/Review>} LatestReviews
- */
-Resource.prototype['LatestReviews'] = undefined;
+Resource.prototype['Reviews'] = undefined;
 
 /**
  * @member {module:model/RichText} Description
@@ -352,6 +352,12 @@ Resource.prototype['Addons'] = undefined;
  * @member {module:model/RichText} Dependencies
  */
 Resource.prototype['Dependencies'] = undefined;
+
+/**
+ * Keyed by filter field ID. Single-choice and text fields hold a string; multi-choice fields hold a list of the selected choice keys.
+ * @member {Object.<String, module:model/ResourceFilterValuesValue>} FilterValues
+ */
+Resource.prototype['FilterValues'] = undefined;
 
 
 

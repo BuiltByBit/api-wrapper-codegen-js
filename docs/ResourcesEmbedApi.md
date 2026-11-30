@@ -139,7 +139,8 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesEmbedApi();
 let opts = {
-  'nonce': "nonce_example" // String | 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc).
+  'nonce': "nonce_example", // String | 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc).
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesEmbedLatest(opts, (error, data, response) => {
   if (error) {
@@ -156,6 +157,7 @@ apiInstance.getV2ResourcesEmbedLatest(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **nonce** | **String**| 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc). | [optional] 
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 

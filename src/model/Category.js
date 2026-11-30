@@ -65,8 +65,8 @@ class Category {
             if (data.hasOwnProperty('fa_icon')) {
                 obj['fa_icon'] = ApiClient.convertToType(data['fa_icon'], 'String');
             }
-            if (data.hasOwnProperty('platform_image_url')) {
-                obj['platform_image_url'] = ApiClient.convertToType(data['platform_image_url'], 'String');
+            if (data.hasOwnProperty('platform_img_url')) {
+                obj['platform_img_url'] = ApiClient.convertToType(data['platform_img_url'], 'String');
             }
             if (data.hasOwnProperty('title')) {
                 obj['title'] = ApiClient.convertToType(data['title'], 'String');
@@ -103,8 +103,8 @@ class Category {
             throw new Error("Expected the field `fa_icon` to be a primitive type in the JSON string but got " + data['fa_icon']);
         }
         // ensure the json data is a string
-        if (data['platform_image_url'] && !(typeof data['platform_image_url'] === 'string' || data['platform_image_url'] instanceof String)) {
-            throw new Error("Expected the field `platform_image_url` to be a primitive type in the JSON string but got " + data['platform_image_url']);
+        if (data['platform_img_url'] && !(typeof data['platform_img_url'] === 'string' || data['platform_img_url'] instanceof String)) {
+            throw new Error("Expected the field `platform_img_url` to be a primitive type in the JSON string but got " + data['platform_img_url']);
         }
         // ensure the json data is a string
         if (data['title'] && !(typeof data['title'] === 'string' || data['title'] instanceof String)) {
@@ -150,9 +150,9 @@ Category.prototype['description'] = undefined;
 Category.prototype['fa_icon'] = undefined;
 
 /**
- * @member {String} platform_image_url
+ * @member {String} platform_img_url
  */
-Category.prototype['platform_image_url'] = undefined;
+Category.prototype['platform_img_url'] = undefined;
 
 /**
  * @member {String} title

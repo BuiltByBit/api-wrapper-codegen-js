@@ -47,6 +47,9 @@ export default class ResourcesCreatorBundlesApi {
      * Fetch a list of your bundles
      * @param {Object} opts Optional parameters
      * @param {Array} [bundleIds] A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorBundlesApi~getV2ResourcesCreatorBundlesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorBundles200Response}
      */
@@ -57,7 +60,10 @@ export default class ResourcesCreatorBundlesApi {
       let pathParams = {
       };
       let queryParams = {
-        'bundle_ids': opts['bundleIds']
+        'bundle_ids': opts['bundleIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -87,6 +93,9 @@ export default class ResourcesCreatorBundlesApi {
      * Fetch a list of your bundle entries
      * @param {Object} opts Optional parameters
      * @param {Array} [bundleIds] A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorBundlesApi~getV2ResourcesCreatorBundlesEntriesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorBundlesEntries200Response}
      */
@@ -97,7 +106,10 @@ export default class ResourcesCreatorBundlesApi {
       let pathParams = {
       };
       let queryParams = {
-        'bundle_ids': opts['bundleIds']
+        'bundle_ids': opts['bundleIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };

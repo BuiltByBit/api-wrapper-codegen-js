@@ -28,7 +28,10 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorBatchApi();
 let opts = {
-  'batchIds': null // Array | A comma-separated list of batch IDs to filter on. No filter is applied if empty.
+  'batchIds': null, // Array | A comma-separated list of batch IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorBatch(opts, (error, data, response) => {
   if (error) {
@@ -45,6 +48,9 @@ apiInstance.getV2ResourcesCreatorBatch(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **batchIds** | [**Array**](.md)| A comma-separated list of batch IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -72,6 +78,12 @@ Batch edits will be processed in the background meaning a successful call to thi
 
 ```javascript
 import BuiltByBitApi from 'built_by_bit_api';
+let defaultClient = BuiltByBitApi.ApiClient.instance;
+// Configure API key authorization: token
+let token = defaultClient.authentications['token'];
+token.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//token.apiKeyPrefix = 'Token';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorBatchApi();
 let opts = {
@@ -99,7 +111,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-No authorization required
+[token](../README.md#token)
 
 ### HTTP request headers
 

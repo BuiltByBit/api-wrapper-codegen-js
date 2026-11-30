@@ -46,15 +46,23 @@ export default class EventsApi {
 
     /**
      * Fetch a list of pending events
+     * @param {Object} opts Optional parameters
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/EventsApi~getV2EventsCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2Events200Response}
      */
-    getV2Events(callback) {
+    getV2Events(opts, callback) {
+      opts = opts || {};
       let postBody = null;
 
       let pathParams = {
       };
       let queryParams = {
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -100,7 +108,7 @@ export default class EventsApi {
       let formParams = {
       };
 
-      let authNames = [];
+      let authNames = ['token'];
       let contentTypes = ['application/json'];
       let accepts = ['application/json'];
       let returnType = PostV2EventsComplete200Response;

@@ -14,11 +14,14 @@
 
 import ApiClient from './ApiClient';
 import Addon from './model/Addon';
+import AddonLicense from './model/AddonLicense';
 import Analytic from './model/Analytic';
+import AnalyticColumns1 from './model/AnalyticColumns1';
 import AnalyticFiltersValue from './model/AnalyticFiltersValue';
 import AnalyticGraphData from './model/AnalyticGraphData';
 import AnalyticGraphDataPeriod from './model/AnalyticGraphDataPeriod';
 import AnalyticGraphDataPoint from './model/AnalyticGraphDataPoint';
+import AnalyticPeriod from './model/AnalyticPeriod';
 import Batch from './model/Batch';
 import Bundle from './model/Bundle';
 import BundleEntry from './model/BundleEntry';
@@ -46,10 +49,18 @@ import GetResourcesDiscoverResources4XXResponse from './model/GetResourcesDiscov
 import GetResourcesDiscoverResources4XXResponseError from './model/GetResourcesDiscoverResources4XXResponseError';
 import GetV2Analytics200Response from './model/GetV2Analytics200Response';
 import GetV2Analytics200ResponseData from './model/GetV2Analytics200ResponseData';
+import GetV2AnalyticsFunnel200Response from './model/GetV2AnalyticsFunnel200Response';
+import GetV2AnalyticsFunnel200ResponseData from './model/GetV2AnalyticsFunnel200ResponseData';
+import GetV2AnalyticsFunnel200ResponseDataStepsInner from './model/GetV2AnalyticsFunnel200ResponseDataStepsInner';
 import GetV2AnalyticsGraph200Response from './model/GetV2AnalyticsGraph200Response';
+import GetV2AnalyticsPie200Response from './model/GetV2AnalyticsPie200Response';
+import GetV2AnalyticsPie200ResponseData from './model/GetV2AnalyticsPie200ResponseData';
+import GetV2AnalyticsPie200ResponseDataSlicesInner from './model/GetV2AnalyticsPie200ResponseDataSlicesInner';
 import GetV2AnalyticsSingle200Response from './model/GetV2AnalyticsSingle200Response';
 import GetV2AnalyticsSingle200ResponseData from './model/GetV2AnalyticsSingle200ResponseData';
 import GetV2AnalyticsSingle200ResponseDataPeriod from './model/GetV2AnalyticsSingle200ResponseDataPeriod';
+import GetV2AnalyticsTable200Response from './model/GetV2AnalyticsTable200Response';
+import GetV2AnalyticsTable200ResponseData from './model/GetV2AnalyticsTable200ResponseData';
 import GetV2Events200Response from './model/GetV2Events200Response';
 import GetV2Events200ResponseData from './model/GetV2Events200ResponseData';
 import GetV2Health200Response from './model/GetV2Health200Response';
@@ -57,6 +68,8 @@ import GetV2MembersSelf200Response from './model/GetV2MembersSelf200Response';
 import GetV2MembersSelf200ResponseData from './model/GetV2MembersSelf200ResponseData';
 import GetV2ResourcesCreatorAddons200Response from './model/GetV2ResourcesCreatorAddons200Response';
 import GetV2ResourcesCreatorAddons200ResponseData from './model/GetV2ResourcesCreatorAddons200ResponseData';
+import GetV2ResourcesCreatorAddonsLicenses200Response from './model/GetV2ResourcesCreatorAddonsLicenses200Response';
+import GetV2ResourcesCreatorAddonsLicenses200ResponseData from './model/GetV2ResourcesCreatorAddonsLicenses200ResponseData';
 import GetV2ResourcesCreatorBatch200Response from './model/GetV2ResourcesCreatorBatch200Response';
 import GetV2ResourcesCreatorBatch200ResponseData from './model/GetV2ResourcesCreatorBatch200ResponseData';
 import GetV2ResourcesCreatorBundles200Response from './model/GetV2ResourcesCreatorBundles200Response';
@@ -114,8 +127,12 @@ import PostV2DeploymentsUpgrade200ResponseDataPreauthorize from './model/PostV2D
 import PostV2DeploymentsUpgradeRequest from './model/PostV2DeploymentsUpgradeRequest';
 import PostV2EventsComplete200Response from './model/PostV2EventsComplete200Response';
 import PostV2EventsCompleteRequest from './model/PostV2EventsCompleteRequest';
+import PostV2ResourcesCreatorAddonsUpdate200Response from './model/PostV2ResourcesCreatorAddonsUpdate200Response';
+import PostV2ResourcesCreatorAddonsUpdate200ResponseData from './model/PostV2ResourcesCreatorAddonsUpdate200ResponseData';
 import PostV2ResourcesCreatorAddonsUpdateRequest from './model/PostV2ResourcesCreatorAddonsUpdateRequest';
 import PostV2ResourcesCreatorAddonsUpdateRequestFile from './model/PostV2ResourcesCreatorAddonsUpdateRequestFile';
+import PostV2ResourcesCreatorApiAssetsUpdate200Response from './model/PostV2ResourcesCreatorApiAssetsUpdate200Response';
+import PostV2ResourcesCreatorApiAssetsUpdate200ResponseData from './model/PostV2ResourcesCreatorApiAssetsUpdate200ResponseData';
 import PostV2ResourcesCreatorApiAssetsUpdateRequest from './model/PostV2ResourcesCreatorApiAssetsUpdateRequest';
 import PostV2ResourcesCreatorApiAssetsUpdateRequestFile from './model/PostV2ResourcesCreatorApiAssetsUpdateRequestFile';
 import PostV2ResourcesCreatorBatch200Response from './model/PostV2ResourcesCreatorBatch200Response';
@@ -143,6 +160,7 @@ import PostV2ResourcesDiscoverCartRemoveRequest from './model/PostV2ResourcesDis
 import Price from './model/Price';
 import Purchase from './model/Purchase';
 import Resource from './model/Resource';
+import ResourceFilterValuesValue from './model/ResourceFilterValuesValue';
 import Review from './model/Review';
 import RichText from './model/RichText';
 import SaleEvent from './model/SaleEvent';
@@ -151,12 +169,13 @@ import Store from './model/Store';
 import Update from './model/Update';
 import Version from './model/Version';
 import AnalyticsApi from './api/AnalyticsApi';
-import DefaultApi from './api/DefaultApi';
 import DeploymentsApi from './api/DeploymentsApi';
 import EventsApi from './api/EventsApi';
 import HealthApi from './api/HealthApi';
+import MembersApi from './api/MembersApi';
 import Oauth2Api from './api/Oauth2Api';
 import ResourcesCreatorApi from './api/ResourcesCreatorApi';
+import ResourcesCreatorAddonsApi from './api/ResourcesCreatorAddonsApi';
 import ResourcesCreatorBatchApi from './api/ResourcesCreatorBatchApi';
 import ResourcesCreatorBundlesApi from './api/ResourcesCreatorBundlesApi';
 import ResourcesCreatorCouponsApi from './api/ResourcesCreatorCouponsApi';
@@ -211,10 +230,22 @@ export {
     Addon,
 
     /**
+     * The AddonLicense model constructor.
+     * @property {module:model/AddonLicense}
+     */
+    AddonLicense,
+
+    /**
      * The Analytic model constructor.
      * @property {module:model/Analytic}
      */
     Analytic,
+
+    /**
+     * The AnalyticColumns1 model constructor.
+     * @property {module:model/AnalyticColumns1}
+     */
+    AnalyticColumns1,
 
     /**
      * The AnalyticFiltersValue model constructor.
@@ -239,6 +270,12 @@ export {
      * @property {module:model/AnalyticGraphDataPoint}
      */
     AnalyticGraphDataPoint,
+
+    /**
+     * The AnalyticPeriod model constructor.
+     * @property {module:model/AnalyticPeriod}
+     */
+    AnalyticPeriod,
 
     /**
      * The Batch model constructor.
@@ -403,10 +440,46 @@ export {
     GetV2Analytics200ResponseData,
 
     /**
+     * The GetV2AnalyticsFunnel200Response model constructor.
+     * @property {module:model/GetV2AnalyticsFunnel200Response}
+     */
+    GetV2AnalyticsFunnel200Response,
+
+    /**
+     * The GetV2AnalyticsFunnel200ResponseData model constructor.
+     * @property {module:model/GetV2AnalyticsFunnel200ResponseData}
+     */
+    GetV2AnalyticsFunnel200ResponseData,
+
+    /**
+     * The GetV2AnalyticsFunnel200ResponseDataStepsInner model constructor.
+     * @property {module:model/GetV2AnalyticsFunnel200ResponseDataStepsInner}
+     */
+    GetV2AnalyticsFunnel200ResponseDataStepsInner,
+
+    /**
      * The GetV2AnalyticsGraph200Response model constructor.
      * @property {module:model/GetV2AnalyticsGraph200Response}
      */
     GetV2AnalyticsGraph200Response,
+
+    /**
+     * The GetV2AnalyticsPie200Response model constructor.
+     * @property {module:model/GetV2AnalyticsPie200Response}
+     */
+    GetV2AnalyticsPie200Response,
+
+    /**
+     * The GetV2AnalyticsPie200ResponseData model constructor.
+     * @property {module:model/GetV2AnalyticsPie200ResponseData}
+     */
+    GetV2AnalyticsPie200ResponseData,
+
+    /**
+     * The GetV2AnalyticsPie200ResponseDataSlicesInner model constructor.
+     * @property {module:model/GetV2AnalyticsPie200ResponseDataSlicesInner}
+     */
+    GetV2AnalyticsPie200ResponseDataSlicesInner,
 
     /**
      * The GetV2AnalyticsSingle200Response model constructor.
@@ -425,6 +498,18 @@ export {
      * @property {module:model/GetV2AnalyticsSingle200ResponseDataPeriod}
      */
     GetV2AnalyticsSingle200ResponseDataPeriod,
+
+    /**
+     * The GetV2AnalyticsTable200Response model constructor.
+     * @property {module:model/GetV2AnalyticsTable200Response}
+     */
+    GetV2AnalyticsTable200Response,
+
+    /**
+     * The GetV2AnalyticsTable200ResponseData model constructor.
+     * @property {module:model/GetV2AnalyticsTable200ResponseData}
+     */
+    GetV2AnalyticsTable200ResponseData,
 
     /**
      * The GetV2Events200Response model constructor.
@@ -467,6 +552,18 @@ export {
      * @property {module:model/GetV2ResourcesCreatorAddons200ResponseData}
      */
     GetV2ResourcesCreatorAddons200ResponseData,
+
+    /**
+     * The GetV2ResourcesCreatorAddonsLicenses200Response model constructor.
+     * @property {module:model/GetV2ResourcesCreatorAddonsLicenses200Response}
+     */
+    GetV2ResourcesCreatorAddonsLicenses200Response,
+
+    /**
+     * The GetV2ResourcesCreatorAddonsLicenses200ResponseData model constructor.
+     * @property {module:model/GetV2ResourcesCreatorAddonsLicenses200ResponseData}
+     */
+    GetV2ResourcesCreatorAddonsLicenses200ResponseData,
 
     /**
      * The GetV2ResourcesCreatorBatch200Response model constructor.
@@ -811,6 +908,18 @@ export {
     PostV2EventsCompleteRequest,
 
     /**
+     * The PostV2ResourcesCreatorAddonsUpdate200Response model constructor.
+     * @property {module:model/PostV2ResourcesCreatorAddonsUpdate200Response}
+     */
+    PostV2ResourcesCreatorAddonsUpdate200Response,
+
+    /**
+     * The PostV2ResourcesCreatorAddonsUpdate200ResponseData model constructor.
+     * @property {module:model/PostV2ResourcesCreatorAddonsUpdate200ResponseData}
+     */
+    PostV2ResourcesCreatorAddonsUpdate200ResponseData,
+
+    /**
      * The PostV2ResourcesCreatorAddonsUpdateRequest model constructor.
      * @property {module:model/PostV2ResourcesCreatorAddonsUpdateRequest}
      */
@@ -821,6 +930,18 @@ export {
      * @property {module:model/PostV2ResourcesCreatorAddonsUpdateRequestFile}
      */
     PostV2ResourcesCreatorAddonsUpdateRequestFile,
+
+    /**
+     * The PostV2ResourcesCreatorApiAssetsUpdate200Response model constructor.
+     * @property {module:model/PostV2ResourcesCreatorApiAssetsUpdate200Response}
+     */
+    PostV2ResourcesCreatorApiAssetsUpdate200Response,
+
+    /**
+     * The PostV2ResourcesCreatorApiAssetsUpdate200ResponseData model constructor.
+     * @property {module:model/PostV2ResourcesCreatorApiAssetsUpdate200ResponseData}
+     */
+    PostV2ResourcesCreatorApiAssetsUpdate200ResponseData,
 
     /**
      * The PostV2ResourcesCreatorApiAssetsUpdateRequest model constructor.
@@ -985,6 +1106,12 @@ export {
     Resource,
 
     /**
+     * The ResourceFilterValuesValue model constructor.
+     * @property {module:model/ResourceFilterValuesValue}
+     */
+    ResourceFilterValuesValue,
+
+    /**
      * The Review model constructor.
      * @property {module:model/Review}
      */
@@ -1033,12 +1160,6 @@ export {
     AnalyticsApi,
 
     /**
-    * The DefaultApi service constructor.
-    * @property {module:api/DefaultApi}
-    */
-    DefaultApi,
-
-    /**
     * The DeploymentsApi service constructor.
     * @property {module:api/DeploymentsApi}
     */
@@ -1057,6 +1178,12 @@ export {
     HealthApi,
 
     /**
+    * The MembersApi service constructor.
+    * @property {module:api/MembersApi}
+    */
+    MembersApi,
+
+    /**
     * The Oauth2Api service constructor.
     * @property {module:api/Oauth2Api}
     */
@@ -1067,6 +1194,12 @@ export {
     * @property {module:api/ResourcesCreatorApi}
     */
     ResourcesCreatorApi,
+
+    /**
+    * The ResourcesCreatorAddonsApi service constructor.
+    * @property {module:api/ResourcesCreatorAddonsApi}
+    */
+    ResourcesCreatorAddonsApi,
 
     /**
     * The ResourcesCreatorBatchApi service constructor.

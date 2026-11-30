@@ -73,7 +73,7 @@ export default class Oauth2Api {
         'refresh_token': opts['refreshToken']
       };
 
-      let authNames = ['token'];
+      let authNames = ['basic'];
       let contentTypes = ['application/x-www-form-urlencoded'];
       let accepts = ['application/json'];
       let returnType = GetOauth2Token200Response;
@@ -126,7 +126,7 @@ export default class Oauth2Api {
         'token_hint': opts['tokenHint']
       };
 
-      let authNames = ['token'];
+      let authNames = ['basic'];
       let contentTypes = ['application/x-www-form-urlencoded'];
       let accepts = ['application/json'];
       let returnType = GetOauth2TokenRevoke200Response;

@@ -145,6 +145,7 @@ export default class ResourcesEmbedApi {
      * See: https://builtbybit.com/help/developers/resource-apis/embed/
      * @param {Object} opts Optional parameters
      * @param {String} [nonce] 32 character hash provided by an anti-piracy placeholder of the NONCE type. Must be from a resource download (cannot be an addon download’s nonce, etc).
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesEmbedApi~getV2ResourcesEmbedLatestCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesEmbedLatest200Response}
      */
@@ -155,7 +156,8 @@ export default class ResourcesEmbedApi {
       let pathParams = {
       };
       let queryParams = {
-        'nonce': opts['nonce']
+        'nonce': opts['nonce'],
+        'with': opts['_with']
       };
       let headerParams = {
       };

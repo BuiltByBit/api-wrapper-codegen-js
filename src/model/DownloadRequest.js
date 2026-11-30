@@ -62,8 +62,8 @@ class DownloadRequest {
             if (data.hasOwnProperty('token')) {
                 obj['token'] = ApiClient.convertToType(data['token'], 'String');
             }
-            if (data.hasOwnProperty('expires')) {
-                obj['expires'] = ApiClient.convertToType(data['expires'], 'Number');
+            if (data.hasOwnProperty('expires_at')) {
+                obj['expires_at'] = ApiClient.convertToType(data['expires_at'], 'Number');
             }
         }
         return obj;
@@ -118,9 +118,9 @@ DownloadRequest.prototype['user_id'] = undefined;
 DownloadRequest.prototype['token'] = undefined;
 
 /**
- * @member {Number} expires
+ * @member {Number} expires_at
  */
-DownloadRequest.prototype['expires'] = undefined;
+DownloadRequest.prototype['expires_at'] = undefined;
 
 
 

@@ -46,6 +46,7 @@ class ApiClient {
          * @type {Array.<String>}
          */
         this.authentications = {
+            'basic': {type: 'basic'},
             'token': {type: 'apiKey', 'in': 'header', name: 'Authorization'},
             'oauth2': {type: 'oauth2'}
         }

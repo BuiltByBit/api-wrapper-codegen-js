@@ -51,6 +51,12 @@ class GetV2Analytics200ResponseData {
             if (data.hasOwnProperty('analytics')) {
                 obj['analytics'] = ApiClient.convertToType(data['analytics'], {'String': Analytic});
             }
+            if (data.hasOwnProperty('periods')) {
+                obj['periods'] = ApiClient.convertToType(data['periods'], ['String']);
+            }
+            if (data.hasOwnProperty('groupings')) {
+                obj['groupings'] = ApiClient.convertToType(data['groupings'], ['String']);
+            }
         }
         return obj;
     }
@@ -61,6 +67,14 @@ class GetV2Analytics200ResponseData {
      * @return {boolean} to indicate whether the JSON data is valid with respect to <code>GetV2Analytics200ResponseData</code>.
      */
     static validateJSON(data) {
+        // ensure the json data is an array
+        if (!Array.isArray(data['periods'])) {
+            throw new Error("Expected the field `periods` to be an array in the JSON data but got " + data['periods']);
+        }
+        // ensure the json data is an array
+        if (!Array.isArray(data['groupings'])) {
+            throw new Error("Expected the field `groupings` to be an array in the JSON data but got " + data['groupings']);
+        }
 
         return true;
     }
@@ -74,6 +88,18 @@ class GetV2Analytics200ResponseData {
  * @member {Object.<String, module:model/Analytic>} analytics
  */
 GetV2Analytics200ResponseData.prototype['analytics'] = undefined;
+
+/**
+ * The values accepted by the `period` parameter.
+ * @member {Array.<String>} periods
+ */
+GetV2Analytics200ResponseData.prototype['periods'] = undefined;
+
+/**
+ * The values accepted by the `grouping` parameter of /v2/analytics/graph.
+ * @member {Array.<String>} groupings
+ */
+GetV2Analytics200ResponseData.prototype['groupings'] = undefined;
 
 
 

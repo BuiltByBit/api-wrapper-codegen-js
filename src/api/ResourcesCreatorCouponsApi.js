@@ -49,6 +49,9 @@ export default class ResourcesCreatorCouponsApi {
      * Fetch a list of your coupons
      * @param {Object} opts Optional parameters
      * @param {Array} [couponIds] A comma-separated list of coupon IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorCouponsApi~getV2ResourcesCreatorCouponsCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorCoupons200Response}
      */
@@ -59,7 +62,10 @@ export default class ResourcesCreatorCouponsApi {
       let pathParams = {
       };
       let queryParams = {
-        'coupon_ids': opts['couponIds']
+        'coupon_ids': opts['couponIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -89,6 +95,9 @@ export default class ResourcesCreatorCouponsApi {
      * Fetch a list of your coupon entries
      * @param {Object} opts Optional parameters
      * @param {Array} [couponIds] A comma-separated list of coupon IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorCouponsApi~getV2ResourcesCreatorCouponsEntriesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorCouponsEntries200Response}
      */
@@ -99,7 +108,10 @@ export default class ResourcesCreatorCouponsApi {
       let pathParams = {
       };
       let queryParams = {
-        'coupon_ids': opts['couponIds']
+        'coupon_ids': opts['couponIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };

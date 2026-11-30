@@ -13,7 +13,7 @@
 
 
 import ApiClient from "../ApiClient";
-import GetV2ResourcesCreatorAddons200Response from '../model/GetV2ResourcesCreatorAddons200Response';
+import GetResourcesDiscoverResources4XXResponse from '../model/GetResourcesDiscoverResources4XXResponse';
 import GetV2ResourcesCreatorLicenses200Response from '../model/GetV2ResourcesCreatorLicenses200Response';
 import GetV2ResourcesCreatorPurchases200Response from '../model/GetV2ResourcesCreatorPurchases200Response';
 import GetV2ResourcesCreatorResources200Response from '../model/GetV2ResourcesCreatorResources200Response';
@@ -21,7 +21,7 @@ import GetV2ResourcesCreatorReviews200Response from '../model/GetV2ResourcesCrea
 import GetV2ResourcesCreatorStores200Response from '../model/GetV2ResourcesCreatorStores200Response';
 import GetV2ResourcesCreatorUpdates200Response from '../model/GetV2ResourcesCreatorUpdates200Response';
 import GetV2ResourcesCreatorVersions200Response from '../model/GetV2ResourcesCreatorVersions200Response';
-import PostV2ResourcesCreatorAddonsUpdateRequest from '../model/PostV2ResourcesCreatorAddonsUpdateRequest';
+import PostV2ResourcesCreatorApiAssetsUpdate200Response from '../model/PostV2ResourcesCreatorApiAssetsUpdate200Response';
 import PostV2ResourcesCreatorApiAssetsUpdateRequest from '../model/PostV2ResourcesCreatorApiAssetsUpdateRequest';
 import PostV2ResourcesCreatorUpdate200Response from '../model/PostV2ResourcesCreatorUpdate200Response';
 import PostV2ResourcesCreatorUpdateRequest from '../model/PostV2ResourcesCreatorUpdateRequest';
@@ -46,46 +46,6 @@ export default class ResourcesCreatorApi {
 
 
     /**
-     * Callback function to receive the result of the getV2ResourcesCreatorAddons operation.
-     * @callback module:api/ResourcesCreatorApi~getV2ResourcesCreatorAddonsCallback
-     * @param {String} error Error message, if any.
-     * @param {module:model/GetV2ResourcesCreatorAddons200Response} data The data returned by the service call.
-     * @param {String} response The complete HTTP response.
-     */
-
-    /**
-     * Fetch a list of your resources' addons
-     * @param {Object} opts Optional parameters
-     * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
-     * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorAddonsCallback} callback The callback function, accepting three arguments: error, data, response
-     * data is of type: {@link module:model/GetV2ResourcesCreatorAddons200Response}
-     */
-    getV2ResourcesCreatorAddons(opts, callback) {
-      opts = opts || {};
-      let postBody = null;
-
-      let pathParams = {
-      };
-      let queryParams = {
-        'resource_ids': opts['resourceIds']
-      };
-      let headerParams = {
-      };
-      let formParams = {
-      };
-
-      let authNames = ['token'];
-      let contentTypes = [];
-      let accepts = ['application/json'];
-      let returnType = GetV2ResourcesCreatorAddons200Response;
-      return this.apiClient.callApi(
-        '/v2/resources/creator/addons', 'GET',
-        pathParams, queryParams, headerParams, formParams, postBody,
-        authNames, contentTypes, accepts, returnType, null, callback
-      );
-    }
-
-    /**
      * Callback function to receive the result of the getV2ResourcesCreatorLicenses operation.
      * @callback module:api/ResourcesCreatorApi~getV2ResourcesCreatorLicensesCallback
      * @param {String} error Error message, if any.
@@ -98,6 +58,9 @@ export default class ResourcesCreatorApi {
      * @param {Object} opts Optional parameters
      * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
      * @param {Array} [buyerIds] A comma-separated list of buyer IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorLicensesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorLicenses200Response}
      */
@@ -109,7 +72,10 @@ export default class ResourcesCreatorApi {
       };
       let queryParams = {
         'resource_ids': opts['resourceIds'],
-        'buyer_ids': opts['buyerIds']
+        'buyer_ids': opts['buyerIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -138,9 +104,13 @@ export default class ResourcesCreatorApi {
     /**
      * Fetch a list of your resources' purchases
      * @param {Object} opts Optional parameters
-     * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+     * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with `addon_ids`, purchases matching either list are returned.
+     * @param {Array} [addonIds] A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with `resource_ids`, purchases matching either list are returned.
      * @param {Array} [buyerIds] A comma-separated list of buyer IDs to filter on. No filter is applied if empty
      * @param {Array} [externalTids] A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorPurchasesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorPurchases200Response}
      */
@@ -152,8 +122,12 @@ export default class ResourcesCreatorApi {
       };
       let queryParams = {
         'resource_ids': opts['resourceIds'],
+        'addon_ids': opts['addonIds'],
         'buyer_ids': opts['buyerIds'],
-        'external_tids': opts['externalTids']
+        'external_tids': opts['externalTids'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -183,6 +157,9 @@ export default class ResourcesCreatorApi {
      * Fetch a list of your resources
      * @param {Object} opts Optional parameters
      * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorResourcesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorResources200Response}
      */
@@ -193,7 +170,10 @@ export default class ResourcesCreatorApi {
       let pathParams = {
       };
       let queryParams = {
-        'resource_ids': opts['resourceIds']
+        'resource_ids': opts['resourceIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -223,6 +203,9 @@ export default class ResourcesCreatorApi {
      * Fetch a list of your resources' reviews
      * @param {Object} opts Optional parameters
      * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorReviewsCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorReviews200Response}
      */
@@ -233,14 +216,17 @@ export default class ResourcesCreatorApi {
       let pathParams = {
       };
       let queryParams = {
-        'resource_ids': opts['resourceIds']
+        'resource_ids': opts['resourceIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
       let formParams = {
       };
 
-      let authNames = [];
+      let authNames = ['token'];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = GetV2ResourcesCreatorReviews200Response;
@@ -261,15 +247,23 @@ export default class ResourcesCreatorApi {
 
     /**
      * Fetch a list of your stores
+     * @param {Object} opts Optional parameters
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorStoresCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorStores200Response}
      */
-    getV2ResourcesCreatorStores(callback) {
+    getV2ResourcesCreatorStores(opts, callback) {
+      opts = opts || {};
       let postBody = null;
 
       let pathParams = {
       };
       let queryParams = {
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -299,6 +293,9 @@ export default class ResourcesCreatorApi {
      * Fetch a list of your resource's updates
      * @param {Object} opts Optional parameters
      * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorUpdatesCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorUpdates200Response}
      */
@@ -309,7 +306,10 @@ export default class ResourcesCreatorApi {
       let pathParams = {
       };
       let queryParams = {
-        'resource_ids': opts['resourceIds']
+        'resource_ids': opts['resourceIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -339,6 +339,9 @@ export default class ResourcesCreatorApi {
      * Fetch a list of your resources' versions
      * @param {Object} opts Optional parameters
      * @param {Array} [resourceIds] A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorApi~getV2ResourcesCreatorVersionsCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorVersions200Response}
      */
@@ -349,7 +352,10 @@ export default class ResourcesCreatorApi {
       let pathParams = {
       };
       let queryParams = {
-        'resource_ids': opts['resourceIds']
+        'resource_ids': opts['resourceIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -368,48 +374,10 @@ export default class ResourcesCreatorApi {
     }
 
     /**
-     * Callback function to receive the result of the postV2ResourcesCreatorAddonsUpdate operation.
-     * @callback module:api/ResourcesCreatorApi~postV2ResourcesCreatorAddonsUpdateCallback
-     * @param {String} error Error message, if any.
-     * @param data This operation does not return a value.
-     * @param {String} response The complete HTTP response.
-     */
-
-    /**
-     * Post an addon update
-     * @param {Object} opts Optional parameters
-     * @param {module:model/PostV2ResourcesCreatorAddonsUpdateRequest} [postV2ResourcesCreatorAddonsUpdateRequest] Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses.
-     * @param {module:api/ResourcesCreatorApi~postV2ResourcesCreatorAddonsUpdateCallback} callback The callback function, accepting three arguments: error, data, response
-     */
-    postV2ResourcesCreatorAddonsUpdate(opts, callback) {
-      opts = opts || {};
-      let postBody = opts['postV2ResourcesCreatorAddonsUpdateRequest'];
-
-      let pathParams = {
-      };
-      let queryParams = {
-      };
-      let headerParams = {
-      };
-      let formParams = {
-      };
-
-      let authNames = ['token'];
-      let contentTypes = ['application/json'];
-      let accepts = [];
-      let returnType = null;
-      return this.apiClient.callApi(
-        '/v2/resources/creator/addons/update', 'POST',
-        pathParams, queryParams, headerParams, formParams, postBody,
-        authNames, contentTypes, accepts, returnType, null, callback
-      );
-    }
-
-    /**
      * Callback function to receive the result of the postV2ResourcesCreatorApiAssetsUpdate operation.
      * @callback module:api/ResourcesCreatorApi~postV2ResourcesCreatorApiAssetsUpdateCallback
      * @param {String} error Error message, if any.
-     * @param data This operation does not return a value.
+     * @param {module:model/PostV2ResourcesCreatorApiAssetsUpdate200Response} data The data returned by the service call.
      * @param {String} response The complete HTTP response.
      */
 
@@ -418,6 +386,7 @@ export default class ResourcesCreatorApi {
      * @param {Object} opts Optional parameters
      * @param {module:model/PostV2ResourcesCreatorApiAssetsUpdateRequest} [postV2ResourcesCreatorApiAssetsUpdateRequest] Creates a new version for the API asset. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses.
      * @param {module:api/ResourcesCreatorApi~postV2ResourcesCreatorApiAssetsUpdateCallback} callback The callback function, accepting three arguments: error, data, response
+     * data is of type: {@link module:model/PostV2ResourcesCreatorApiAssetsUpdate200Response}
      */
     postV2ResourcesCreatorApiAssetsUpdate(opts, callback) {
       opts = opts || {};
@@ -434,8 +403,8 @@ export default class ResourcesCreatorApi {
 
       let authNames = ['token'];
       let contentTypes = ['application/json'];
-      let accepts = [];
-      let returnType = null;
+      let accepts = ['application/json'];
+      let returnType = PostV2ResourcesCreatorApiAssetsUpdate200Response;
       return this.apiClient.callApi(
         '/v2/resources/creator/api-assets/update', 'POST',
         pathParams, queryParams, headerParams, formParams, postBody,

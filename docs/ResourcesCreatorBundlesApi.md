@@ -28,7 +28,10 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorBundlesApi();
 let opts = {
-  'bundleIds': null // Array | A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+  'bundleIds': null, // Array | A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorBundles(opts, (error, data, response) => {
   if (error) {
@@ -45,6 +48,9 @@ apiInstance.getV2ResourcesCreatorBundles(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bundleIds** | [**Array**](.md)| A comma-separated list of bundle IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -79,7 +85,10 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorBundlesApi();
 let opts = {
-  'bundleIds': null // Array | A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+  'bundleIds': null, // Array | A comma-separated list of bundle IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorBundlesEntries(opts, (error, data, response) => {
   if (error) {
@@ -96,6 +105,9 @@ apiInstance.getV2ResourcesCreatorBundlesEntries(opts, (error, data, response) =>
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bundleIds** | [**Array**](.md)| A comma-separated list of bundle IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 

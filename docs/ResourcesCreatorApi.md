@@ -4,7 +4,6 @@ All URIs are relative to *https://api.builtbybit.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getV2ResourcesCreatorAddons**](ResourcesCreatorApi.md#getV2ResourcesCreatorAddons) | **GET** /v2/resources/creator/addons | Fetch a list of your resources&#39; addons
 [**getV2ResourcesCreatorLicenses**](ResourcesCreatorApi.md#getV2ResourcesCreatorLicenses) | **GET** /v2/resources/creator/licenses | Fetch a list of your resources&#39; licenses
 [**getV2ResourcesCreatorPurchases**](ResourcesCreatorApi.md#getV2ResourcesCreatorPurchases) | **GET** /v2/resources/creator/purchases | Fetch a list of your resources&#39; purchases
 [**getV2ResourcesCreatorResources**](ResourcesCreatorApi.md#getV2ResourcesCreatorResources) | **GET** /v2/resources/creator/resources | Fetch a list of your resources
@@ -12,61 +11,9 @@ Method | HTTP request | Description
 [**getV2ResourcesCreatorStores**](ResourcesCreatorApi.md#getV2ResourcesCreatorStores) | **GET** /v2/resources/creator/stores | Fetch a list of your stores
 [**getV2ResourcesCreatorUpdates**](ResourcesCreatorApi.md#getV2ResourcesCreatorUpdates) | **GET** /v2/resources/creator/updates | Fetch a list of your resource&#39;s updates
 [**getV2ResourcesCreatorVersions**](ResourcesCreatorApi.md#getV2ResourcesCreatorVersions) | **GET** /v2/resources/creator/versions | Fetch a list of your resources&#39; versions
-[**postV2ResourcesCreatorAddonsUpdate**](ResourcesCreatorApi.md#postV2ResourcesCreatorAddonsUpdate) | **POST** /v2/resources/creator/addons/update | Post an addon update
 [**postV2ResourcesCreatorApiAssetsUpdate**](ResourcesCreatorApi.md#postV2ResourcesCreatorApiAssetsUpdate) | **POST** /v2/resources/creator/api-assets/update | Post an API asset update
 [**postV2ResourcesCreatorUpdate**](ResourcesCreatorApi.md#postV2ResourcesCreatorUpdate) | **POST** /v2/resources/creator/update | Post a resource update
 
-
-
-## getV2ResourcesCreatorAddons
-
-> GetV2ResourcesCreatorAddons200Response getV2ResourcesCreatorAddons(opts)
-
-Fetch a list of your resources&#39; addons
-
-### Example
-
-```javascript
-import BuiltByBitApi from 'built_by_bit_api';
-let defaultClient = BuiltByBitApi.ApiClient.instance;
-// Configure API key authorization: token
-let token = defaultClient.authentications['token'];
-token.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//token.apiKeyPrefix = 'Token';
-
-let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
-let opts = {
-  'resourceIds': null // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
-};
-apiInstance.getV2ResourcesCreatorAddons(opts, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully. Returned data: ' + data);
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
-
-### Return type
-
-[**GetV2ResourcesCreatorAddons200Response**](GetV2ResourcesCreatorAddons200Response.md)
-
-### Authorization
-
-[token](../README.md#token)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
 
 
 ## getV2ResourcesCreatorLicenses
@@ -89,7 +36,10 @@ token.apiKey = 'YOUR API KEY';
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
 let opts = {
   'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
-  'buyerIds': null // Array | A comma-separated list of buyer IDs to filter on. No filter is applied if empty.
+  'buyerIds': null, // Array | A comma-separated list of buyer IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorLicenses(opts, (error, data, response) => {
   if (error) {
@@ -107,6 +57,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
  **buyerIds** | [**Array**](.md)| A comma-separated list of buyer IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -141,9 +94,13 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
 let opts = {
-  'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with `addon_ids`, purchases matching either list are returned.
+  'addonIds': null, // Array | A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with `resource_ids`, purchases matching either list are returned.
   'buyerIds': null, // Array | A comma-separated list of buyer IDs to filter on. No filter is applied if empty
-  'externalTids': null // Array | A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty.
+  'externalTids': null, // Array | A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorPurchases(opts, (error, data, response) => {
   if (error) {
@@ -159,9 +116,13 @@ apiInstance.getV2ResourcesCreatorPurchases(opts, (error, data, response) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
+ **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. Combined with &#x60;addon_ids&#x60;, purchases matching either list are returned. | [optional] 
+ **addonIds** | [**Array**](.md)| A comma-separated list of addon IDs to filter on. No filter is applied if empty. Combined with &#x60;resource_ids&#x60;, purchases matching either list are returned. | [optional] 
  **buyerIds** | [**Array**](.md)| A comma-separated list of buyer IDs to filter on. No filter is applied if empty | [optional] 
  **externalTids** | [**Array**](.md)| A comma-separated list of external transaction IDs (TIDs) to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -196,7 +157,10 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
 let opts = {
-  'resourceIds': null // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorResources(opts, (error, data, response) => {
   if (error) {
@@ -213,6 +177,9 @@ apiInstance.getV2ResourcesCreatorResources(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -238,10 +205,19 @@ Fetch a list of your resources&#39; reviews
 
 ```javascript
 import BuiltByBitApi from 'built_by_bit_api';
+let defaultClient = BuiltByBitApi.ApiClient.instance;
+// Configure API key authorization: token
+let token = defaultClient.authentications['token'];
+token.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//token.apiKeyPrefix = 'Token';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
 let opts = {
-  'resourceIds': null // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorReviews(opts, (error, data, response) => {
   if (error) {
@@ -258,6 +234,9 @@ apiInstance.getV2ResourcesCreatorReviews(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -265,7 +244,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-No authorization required
+[token](../README.md#token)
 
 ### HTTP request headers
 
@@ -275,7 +254,7 @@ No authorization required
 
 ## getV2ResourcesCreatorStores
 
-> GetV2ResourcesCreatorStores200Response getV2ResourcesCreatorStores()
+> GetV2ResourcesCreatorStores200Response getV2ResourcesCreatorStores(opts)
 
 Fetch a list of your stores
 
@@ -291,7 +270,12 @@ token.apiKey = 'YOUR API KEY';
 //token.apiKeyPrefix = 'Token';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
-apiInstance.getV2ResourcesCreatorStores((error, data, response) => {
+let opts = {
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
+};
+apiInstance.getV2ResourcesCreatorStores(opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -302,7 +286,12 @@ apiInstance.getV2ResourcesCreatorStores((error, data, response) => {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -337,7 +326,10 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
 let opts = {
-  'resourceIds': null // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorUpdates(opts, (error, data, response) => {
   if (error) {
@@ -354,6 +346,9 @@ apiInstance.getV2ResourcesCreatorUpdates(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -388,7 +383,10 @@ token.apiKey = 'YOUR API KEY';
 
 let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
 let opts = {
-  'resourceIds': null // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'resourceIds': null, // Array | A comma-separated list of resource IDs to filter on. No filter is applied if empty.
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
 };
 apiInstance.getV2ResourcesCreatorVersions(opts, (error, data, response) => {
   if (error) {
@@ -405,6 +403,9 @@ apiInstance.getV2ResourcesCreatorVersions(opts, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **resourceIds** | [**Array**](.md)| A comma-separated list of resource IDs to filter on. No filter is applied if empty. | [optional] 
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -420,60 +421,9 @@ Name | Type | Description  | Notes
 - **Accept**: application/json
 
 
-## postV2ResourcesCreatorAddonsUpdate
-
-> postV2ResourcesCreatorAddonsUpdate(opts)
-
-Post an addon update
-
-### Example
-
-```javascript
-import BuiltByBitApi from 'built_by_bit_api';
-let defaultClient = BuiltByBitApi.ApiClient.instance;
-// Configure API key authorization: token
-let token = defaultClient.authentications['token'];
-token.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//token.apiKeyPrefix = 'Token';
-
-let apiInstance = new BuiltByBitApi.ResourcesCreatorApi();
-let opts = {
-  'postV2ResourcesCreatorAddonsUpdateRequest': new BuiltByBitApi.PostV2ResourcesCreatorAddonsUpdateRequest() // PostV2ResourcesCreatorAddonsUpdateRequest | Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses.
-};
-apiInstance.postV2ResourcesCreatorAddonsUpdate(opts, (error, data, response) => {
-  if (error) {
-    console.error(error);
-  } else {
-    console.log('API called successfully.');
-  }
-});
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **postV2ResourcesCreatorAddonsUpdateRequest** | [**PostV2ResourcesCreatorAddonsUpdateRequest**](PostV2ResourcesCreatorAddonsUpdateRequest.md)| Creates a new version for the addon. The uploaded file must be encoded using base64 as part of the JSON request body shown below.  The request body (including the base64 encoded file data) cannot exceed 100MB. This roughly equates to a 67MB upload limit for the raw file when taking into account base64 encoding losses. | [optional] 
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[token](../README.md#token)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: Not defined
-
-
 ## postV2ResourcesCreatorApiAssetsUpdate
 
-> postV2ResourcesCreatorApiAssetsUpdate(opts)
+> PostV2ResourcesCreatorApiAssetsUpdate200Response postV2ResourcesCreatorApiAssetsUpdate(opts)
 
 Post an API asset update
 
@@ -496,7 +446,7 @@ apiInstance.postV2ResourcesCreatorApiAssetsUpdate(opts, (error, data, response) 
   if (error) {
     console.error(error);
   } else {
-    console.log('API called successfully.');
+    console.log('API called successfully. Returned data: ' + data);
   }
 });
 ```
@@ -510,7 +460,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-null (empty response body)
+[**PostV2ResourcesCreatorApiAssetsUpdate200Response**](PostV2ResourcesCreatorApiAssetsUpdate200Response.md)
 
 ### Authorization
 
@@ -519,7 +469,7 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: Not defined
+- **Accept**: application/json
 
 
 ## postV2ResourcesCreatorUpdate

@@ -24,7 +24,7 @@ import Version from './Version';
 class Review {
     /**
      * Constructs a new <code>Review</code>.
-     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this review relates to - &#39;Version&#39;: the version this review relates to - &#39;Reviewer&#39;: the member who gave this review
+     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this review relates to (returned under the &#x60;resource&#x60; key) - &#39;Version&#39;: the version this review relates to (returned under the &#x60;version&#x60; key) - &#39;Reviewer&#39;: the member who gave this review (returned under the &#x60;reviewer&#x60; key)
      * @alias module:model/Review
      */
     constructor() { 
@@ -75,14 +75,14 @@ class Review {
             if (data.hasOwnProperty('response')) {
                 obj['response'] = ApiClient.convertToType(data['response'], 'String');
             }
-            if (data.hasOwnProperty('Resource')) {
-                obj['Resource'] = Resource.constructFromObject(data['Resource']);
+            if (data.hasOwnProperty('resource')) {
+                obj['resource'] = Resource.constructFromObject(data['resource']);
             }
-            if (data.hasOwnProperty('Version')) {
-                obj['Version'] = Version.constructFromObject(data['Version']);
+            if (data.hasOwnProperty('version')) {
+                obj['version'] = Version.constructFromObject(data['version']);
             }
-            if (data.hasOwnProperty('Reviewer')) {
-                obj['Reviewer'] = Member.constructFromObject(data['Reviewer']);
+            if (data.hasOwnProperty('reviewer')) {
+                obj['reviewer'] = Member.constructFromObject(data['reviewer']);
             }
         }
         return obj;
@@ -102,17 +102,17 @@ class Review {
         if (data['response'] && !(typeof data['response'] === 'string' || data['response'] instanceof String)) {
             throw new Error("Expected the field `response` to be a primitive type in the JSON string but got " + data['response']);
         }
-        // validate the optional field `Resource`
-        if (data['Resource']) { // data not null
-          Resource.validateJSON(data['Resource']);
+        // validate the optional field `resource`
+        if (data['resource']) { // data not null
+          Resource.validateJSON(data['resource']);
         }
-        // validate the optional field `Version`
-        if (data['Version']) { // data not null
-          Version.validateJSON(data['Version']);
+        // validate the optional field `version`
+        if (data['version']) { // data not null
+          Version.validateJSON(data['version']);
         }
-        // validate the optional field `Reviewer`
-        if (data['Reviewer']) { // data not null
-          Member.validateJSON(data['Reviewer']);
+        // validate the optional field `reviewer`
+        if (data['reviewer']) { // data not null
+          Member.validateJSON(data['reviewer']);
         }
 
         return true;
@@ -164,19 +164,19 @@ Review.prototype['created_at'] = undefined;
 Review.prototype['response'] = undefined;
 
 /**
- * @member {module:model/Resource} Resource
+ * @member {module:model/Resource} resource
  */
-Review.prototype['Resource'] = undefined;
+Review.prototype['resource'] = undefined;
 
 /**
- * @member {module:model/Version} Version
+ * @member {module:model/Version} version
  */
-Review.prototype['Version'] = undefined;
+Review.prototype['version'] = undefined;
 
 /**
- * @member {module:model/Member} Reviewer
+ * @member {module:model/Member} reviewer
  */
-Review.prototype['Reviewer'] = undefined;
+Review.prototype['reviewer'] = undefined;
 
 
 

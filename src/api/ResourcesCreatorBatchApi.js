@@ -48,6 +48,9 @@ export default class ResourcesCreatorBatchApi {
      * Fetch a list of your batches edits
      * @param {Object} opts Optional parameters
      * @param {Array} [batchIds] A comma-separated list of batch IDs to filter on. No filter is applied if empty.
+     * @param {Number} [page] The page number/offset to return items for.
+     * @param {Number} [perPage = 25)] The number of items per page to return.
+     * @param {String} [_with] A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
      * @param {module:api/ResourcesCreatorBatchApi~getV2ResourcesCreatorBatchCallback} callback The callback function, accepting three arguments: error, data, response
      * data is of type: {@link module:model/GetV2ResourcesCreatorBatch200Response}
      */
@@ -58,7 +61,10 @@ export default class ResourcesCreatorBatchApi {
       let pathParams = {
       };
       let queryParams = {
-        'batch_ids': opts['batchIds']
+        'batch_ids': opts['batchIds'],
+        'page': opts['page'],
+        'per_page': opts['perPage'],
+        'with': opts['_with']
       };
       let headerParams = {
       };
@@ -105,7 +111,7 @@ export default class ResourcesCreatorBatchApi {
       let formParams = {
       };
 
-      let authNames = [];
+      let authNames = ['token'];
       let contentTypes = ['application/json'];
       let accepts = ['application/json'];
       let returnType = PostV2ResourcesCreatorBatch200Response;

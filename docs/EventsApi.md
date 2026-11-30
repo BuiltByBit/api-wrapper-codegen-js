@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## getV2Events
 
-> GetV2Events200Response getV2Events()
+> GetV2Events200Response getV2Events(opts)
 
 Fetch a list of pending events
 
@@ -27,7 +27,12 @@ token.apiKey = 'YOUR API KEY';
 //token.apiKeyPrefix = 'Token';
 
 let apiInstance = new BuiltByBitApi.EventsApi();
-apiInstance.getV2Events((error, data, response) => {
+let opts = {
+  'page': 56, // Number | The page number/offset to return items for.
+  'perPage': 25, // Number | The number of items per page to return.
+  '_with': "_with_example" // String | A comma-separated list of supported 'with hints'. See model & endpoint-level docs for more info.
+};
+apiInstance.getV2Events(opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -38,7 +43,12 @@ apiInstance.getV2Events((error, data, response) => {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **Number**| The page number/offset to return items for. | [optional] 
+ **perPage** | **Number**| The number of items per page to return. | [optional] [default to 25]
+ **_with** | **String**| A comma-separated list of supported &#39;with hints&#39;. See model &amp; endpoint-level docs for more info. | [optional] 
 
 ### Return type
 
@@ -64,6 +74,12 @@ Mark events as complete
 
 ```javascript
 import BuiltByBitApi from 'built_by_bit_api';
+let defaultClient = BuiltByBitApi.ApiClient.instance;
+// Configure API key authorization: token
+let token = defaultClient.authentications['token'];
+token.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//token.apiKeyPrefix = 'Token';
 
 let apiInstance = new BuiltByBitApi.EventsApi();
 let opts = {
@@ -91,7 +107,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-No authorization required
+[token](../README.md#token)
 
 ### HTTP request headers
 

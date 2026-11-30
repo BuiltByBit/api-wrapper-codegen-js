@@ -22,7 +22,7 @@ import Resource from './Resource';
 class Version {
     /**
      * Constructs a new <code>Version</code>.
-     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this version relates to
+     * Supported &#39;with&#39; hints: - &#39;Resource&#39;: the resource this version relates to (returned under the &#x60;resource&#x60; key)
      * @alias module:model/Version
      */
     constructor() { 
@@ -70,8 +70,8 @@ class Version {
             if (data.hasOwnProperty('review_average')) {
                 obj['review_average'] = ApiClient.convertToType(data['review_average'], 'Number');
             }
-            if (data.hasOwnProperty('Resource')) {
-                obj['Resource'] = Resource.constructFromObject(data['Resource']);
+            if (data.hasOwnProperty('resource')) {
+                obj['resource'] = Resource.constructFromObject(data['resource']);
             }
         }
         return obj;
@@ -87,9 +87,9 @@ class Version {
         if (data['version_string'] && !(typeof data['version_string'] === 'string' || data['version_string'] instanceof String)) {
             throw new Error("Expected the field `version_string` to be a primitive type in the JSON string but got " + data['version_string']);
         }
-        // validate the optional field `Resource`
-        if (data['Resource']) { // data not null
-          Resource.validateJSON(data['Resource']);
+        // validate the optional field `resource`
+        if (data['resource']) { // data not null
+          Resource.validateJSON(data['resource']);
         }
 
         return true;
@@ -136,9 +136,9 @@ Version.prototype['review_count'] = undefined;
 Version.prototype['review_average'] = undefined;
 
 /**
- * @member {module:model/Resource} Resource
+ * @member {module:model/Resource} resource
  */
-Version.prototype['Resource'] = undefined;
+Version.prototype['resource'] = undefined;
 
 
 

@@ -75,6 +75,9 @@ class License {
             if (data.hasOwnProperty('end_date')) {
                 obj['end_date'] = ApiClient.convertToType(data['end_date'], 'Number');
             }
+            if (data.hasOwnProperty('unrenewable')) {
+                obj['unrenewable'] = ApiClient.convertToType(data['unrenewable'], 'Boolean');
+            }
             if (data.hasOwnProperty('Resource')) {
                 obj['Resource'] = Resource.constructFromObject(data['Resource']);
             }
@@ -156,6 +159,12 @@ License.prototype['start_date'] = undefined;
  * @member {Number} end_date
  */
 License.prototype['end_date'] = undefined;
+
+/**
+ * Whether or not this license has been marked as unable to be renewed.
+ * @member {Boolean} unrenewable
+ */
+License.prototype['unrenewable'] = undefined;
 
 /**
  * @member {module:model/Resource} Resource
